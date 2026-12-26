@@ -148,8 +148,8 @@ export default function StyleQuiz() {
         <>
           {/* Progress Header */}
           <div className="style-quiz__header">
-            <span className="overline">Interactive Style Discovery</span>
-            <h3 className="style-quiz__title">{question.title}</h3>
+            <p className="style-quiz__count">Question {currentStep + 1} of {QUESTIONS.length}</p>
+            <h2 className="style-quiz__title">{question.title}</h2>
             <p className="style-quiz__subtitle">{question.subtitle}</p>
             <div className="style-quiz__progress">
               <div 
@@ -187,7 +187,7 @@ export default function StyleQuiz() {
               className="style-quiz__back-btn"
               onClick={() => setCurrentStep(prev => prev - 1)}
             >
-              ← Back to previous question
+              Back to previous question
             </button>
           )}
         </>
@@ -195,42 +195,45 @@ export default function StyleQuiz() {
         /* Result Screen */
         <div className="style-quiz__result">
           <div className="style-quiz__result-badge">{result.match}</div>
-          <h3 className="style-quiz__result-title">Your Style: {result.title}</h3>
+          <h2 className="style-quiz__result-title">Your Style: {result.title}</h2>
           <p className="style-quiz__result-tagline">{result.tagline}</p>
           <p className="style-quiz__result-desc">{result.description}</p>
 
           <div className="style-quiz__result-grid">
             <div className="style-quiz__result-card">
-              <h4>🎨 Recommended Color Palette</h4>
+              <h3>Recommended Color Palette</h3>
               <ul>
                 {result.palette.map((c, i) => (
-                  <li key={i}>{c}</li>
+                  <li key={i}>
+                    <span className="style-quiz__swatch" style={{ background: c.slice(0, 7) }} />
+                    {c.slice(9, -1)}
+                  </li>
                 ))}
               </ul>
             </div>
             <div className="style-quiz__result-card">
-              <h4>🪵 Signature Materials</h4>
+              <h3>Signature Materials</h3>
               <p>{result.materials}</p>
             </div>
           </div>
 
-          <div className="style-quiz__result-actions">
+          <div className="button-row">
             <a
               href={businessInfo.whatsapp.messageLink(
                 `Hello MM Interiors, I took the Style Quiz and my result is *${result.title}* (${answers.homeType?.label || 'Home'}). Can you share a customized moodboard and floor plan ideas?`
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--primary style-quiz__cta"
+              className="btn btn--primary"
               onClick={trackWhatsAppClick}
             >
-              💬 Get This Moodboard on WhatsApp
+              Get This Moodboard on WhatsApp
             </a>
-            <Link to="/get-free-quote" className="btn btn--secondary style-quiz__cta">
+            <Link to="/get-free-quote" className="btn btn--secondary">
               Book Free Site Consultation
             </Link>
-            <button type="button" className="style-quiz__retake-btn" onClick={handleReset}>
-              🔄 Retake Quiz
+            <button type="button" className="btn style-quiz__retake" onClick={handleReset}>
+              Retake Quiz
             </button>
           </div>
         </div>
