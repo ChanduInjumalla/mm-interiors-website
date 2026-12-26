@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { trackFormSubmission, trackCTAClick } from '../../utils/analytics';
 import { submitLeadForm } from '../../utils/formSubmit';
+import { markLeadSent } from '../../utils/leadStatus';
 import { CheckIcon, CloseIcon } from '../Icons/Icons';
 import './HeroConsultationCard.css';
 
@@ -91,6 +92,7 @@ export default function HeroConsultationCard() {
 
     setIsSubmitting(true);
     trackFormSubmission('hero_consultation');
+    markLeadSent();
 
     try {
       await submitLeadForm(formData, 'Hero Consultation');
