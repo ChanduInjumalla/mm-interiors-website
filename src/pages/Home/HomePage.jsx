@@ -70,7 +70,7 @@ export default function HomePage() {
             alt="Complete luxury open-plan living and dining home interior design by MM Interiors Hyderabad"
             loading="lazy"
           />
-          <div>
+          <div className="home-feature__body">
             <h2>Full Home Interior Design</h2>
             <p className="home-feature__text">
               We design every room in your home as one coordinated project: kitchen, wardrobes,
@@ -109,7 +109,7 @@ export default function HomePage() {
             linkText="View All Services"
             linkTo="/services"
           />
-          <div className="grid grid--4">
+          <div className="plan">
             {services.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
@@ -156,7 +156,7 @@ export default function HomePage() {
       {/* Cost guidance */}
       <section className="section section--alt">
         <div className="container home-cost">
-          <div>
+          <div className="home-cost__body">
             <h2>Interior Design Cost in Hyderabad</h2>
             <div className="home-cost__text">
               <p>
@@ -186,14 +186,14 @@ export default function HomePage() {
 
       {/* Service area */}
       <section className="section">
-        <div className="container text-row">
+        <div className="container"><div className="home-area">
           <h2>Interior Designers Serving Across Hyderabad</h2>
-          <p className="text-row__body">
+          <p>
             MM Interiors provides home interior design services across Hyderabad. Whether your home
             is in Gachibowli, Kondapur, Miyapur, Kukatpally, Manikonda, Banjara Hills, Jubilee Hills,
             Madhapur or any other area, we are ready to discuss your project.
           </p>
-        </div>
+        </div></div>
       </section>
 
       {/* FAQ */}
