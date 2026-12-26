@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import SectionHead from '../../components/SectionHead/SectionHead';
+import PageIntro from '../../components/PageIntro/PageIntro';
 import CTASection from '../../components/CTA/CTASection';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import { services } from '../../data/services';
@@ -25,15 +27,17 @@ export default function ServicesPage() {
         ]} />
       </div>
 
+      <PageIntro>
+        <p>
+          Explore interiors by room, finish or trade. Every service can be taken on its own or as
+          part of a complete home project.
+        </p>
+      </PageIntro>
+
       {/* Room Services */}
-      <section className="section" id="room-services">
+      <section className="section section--flush-top" id="room-services">
         <div className="container">
-          <div className="section-header">
-            <span className="overline">Room-by-Room Design</span>
-            <h2>Room Interior Design</h2>
-            <p>Each room designed for its specific purpose, storage needs and family use.</p>
-            <div className="divider"></div>
-          </div>
+          <SectionHead title="Room Interior Design" description="Each room designed for its specific purpose, storage needs and family use." />
           <div className="grid grid--3">
             {roomServices.map(s => <ServiceCard key={s.id} service={s} />)}
           </div>
@@ -43,12 +47,7 @@ export default function ServicesPage() {
       {/* Finishes */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header">
-            <span className="overline">Finishes & Features</span>
-            <h2>Ceilings, Walls & Lighting</h2>
-            <p>The details that complete the design — ceilings, panels, wallpaper, lighting and paint.</p>
-            <div className="divider"></div>
-          </div>
+          <SectionHead title="Ceilings, Walls & Lighting" description="The details that complete the design: ceilings, panels, wallpaper, lighting and paint." />
           <div className="grid grid--3">
             {finishServices.map(s => <ServiceCard key={s.id} service={s} />)}
           </div>
@@ -58,12 +57,7 @@ export default function ServicesPage() {
       {/* Execution */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="overline">Execution & Support</span>
-            <h2>Furniture, Electrical & More</h2>
-            <p>Supporting services that complete your home project — furniture, electrical, plumbing, flooring and renovation.</p>
-            <div className="divider"></div>
-          </div>
+          <SectionHead title="Furniture, Electrical & More" description="Supporting services that complete your home project: furniture, electrical, plumbing, flooring and renovation." />
           <div className="grid grid--3">
             {executionServices.map(s => <ServiceCard key={s.id} service={s} />)}
           </div>
@@ -74,7 +68,6 @@ export default function ServicesPage() {
         title="Not Sure Where to Start?"
         description="Tell us about your home and we will recommend the right services for your project."
         ctaText="Get Free Consultation"
-        variant="dark"
       />
     </>
   );
