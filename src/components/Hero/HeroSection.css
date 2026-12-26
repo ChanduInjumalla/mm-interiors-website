@@ -29,8 +29,10 @@
   .hero__grid:has(> .hero-card-trigger) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
 }
 @media (max-width: 768px) {
-  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(34.5rem, calc(100svh - var(--header-height) - 1.25rem), 43rem); }
-  .hero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 20, 28, 0.92), rgba(9, 20, 28, 0.74) 35%, rgba(9, 20, 28, 0.14) 60%, rgba(9, 20, 28, 0) 74%); }
+  /* Stops short of the screen: the first row of tiles below shows in full and
+     the second row by half, so people can see that the page goes on */
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(27.5rem, calc(100svh - var(--header-height) - 8.5rem), 43rem); }
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 20, 28, 0.92), rgba(9, 20, 28, 0.74) 13.5rem, rgba(9, 20, 28, 0.14) 23rem, rgba(9, 20, 28, 0) 28.5rem); }
   .hero__image { object-position: 47% 50%; }
   .hero__room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 800ms ease, transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
   .hero__room.is-active { opacity: 1; transform: none; }
@@ -57,7 +59,7 @@
 }
 /* Small phones: a shorter rail keeps clear of the headline */
 @media (max-width: 768px) and (max-height: 720px), (max-width: 380px) {
-  .hero__rail { gap: 0.375rem; padding: 0.75rem; }
-  .hero__rail button { width: 46px; height: 46px; border-radius: 14px; }
+  .hero__rail { gap: 0.25rem; padding: 0.75rem; }
+  .hero__rail button { width: 44px; height: 44px; border-radius: 14px; }
   .hero__rail img { border-radius: 11px; }
 }
