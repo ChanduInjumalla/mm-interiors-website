@@ -61,3 +61,9 @@
   }
   .home-feature__image, .home-cost__image { aspect-ratio: 4 / 3; }
 }
+/* Phones: the words end before the WhatsApp logo at the right edge */
+@media (max-width: 480px) {
+  .trust-bar__inner { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); }
+  .trust-bar__item { padding: 1rem 0.75rem; }
+  .trust-bar__label { font-size: 0.8125rem; }
+}
