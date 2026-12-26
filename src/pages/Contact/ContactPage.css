@@ -1,0 +1,28 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.contact-layout__lead { max-width: 34rem; margin-top: 1.25rem; color: var(--color-text-light); font-size: var(--fs-body-lg); }
+
+.contact-list { margin-top: 2.25rem; border-bottom: 1px solid var(--color-border-light); }
+.contact-list > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.9375rem 0; border-top: 1px solid var(--color-border-light); }
+.contact-list dt { color: var(--color-text-muted); font-size: var(--fs-small); }
+.contact-list dd { overflow-wrap: anywhere; }
+.contact-list a { font-weight: var(--fw-medium); }
+.contact-list a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.contact-list__sub { display: block; margin-top: 0.25rem; }
+
+/* Form on a tinted panel; also used on the quote page */
+.form-panel { padding: clamp(1.375rem, 1rem + 2vw, 2.5rem); background: var(--color-bg-alt); border-radius: var(--radius); }
+.form-panel__title { margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+.contact-map { width: 100%; height: clamp(300px, 38vw, 460px); border: 0; border-radius: var(--radius); }
+
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .contact-list > div { grid-template-columns: 7.25rem minmax(0, 1fr); gap: 0.75rem; }
+}
