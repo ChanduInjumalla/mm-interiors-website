@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
 import CTASection from '../../components/CTA/CTASection';
 import './ProjectsPage.css';
 
@@ -136,7 +137,7 @@ const PROJECTS = [
     desc: 'Statement architectural wall with back-lit signage and luxury lounge seating.',
     location: 'Financial District, Hyderabad',
     image: '/images/bhk/villa.jpg',
-    url: '/commercial-interior-design-hyderabad',
+    url: '/services',
     badge: 'Design Inspiration',
   },
   {
@@ -167,24 +168,22 @@ export default function ProjectsPage() {
         <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Projects' }]} />
       </div>
 
-      <div className="projects-page">
-        <div className="projects-header">
-          <span className="projects-header__overline">Portfolio & Inspiration</span>
-          <h1 className="projects-header__title">Projects & Design Inspiration</h1>
-          <div className="projects-header__divider"></div>
-          <p className="projects-header__subtitle">
-            Explore our curated interior design executions and architectural concepts across Hyderabad.
-          </p>
-        </div>
+      <PageIntro title="Projects & Design Inspiration">
+        <p>
+          Explore our curated interior design executions and architectural concepts across
+          Hyderabad.
+        </p>
+      </PageIntro>
 
+      <section className="section section--flush-top">
         <div className="container">
-          {/* Category Filter Pills */}
-          <div className="projects-filters">
+          <div className="filters" role="group" aria-label="Filter projects">
             {CATEGORIES.map(cat => (
               <button
                 key={cat.id}
                 type="button"
-                className={`projects-filter-btn ${activeCategory === cat.id ? 'is-active' : ''}`}
+                className={`filters__btn ${activeCategory === cat.id ? 'is-active' : ''}`}
+                aria-pressed={activeCategory === cat.id}
                 onClick={() => setActiveCategory(cat.id)}
               >
                 {cat.label}
@@ -192,49 +191,35 @@ export default function ProjectsPage() {
             ))}
           </div>
 
-          {/* Projects Grid */}
           <div className="projects-grid">
             {filteredProjects.map(proj => (
-              <Link
-                key={proj.id}
-                to={proj.url}
-                className="project-card"
-              >
-                <div className="project-card__image-wrap">
-                  <span className="project-card__badge">{proj.badge}</span>
+              <Link key={proj.id} to={proj.url} className="card project-card">
+                <div className="card__image-wrapper">
                   <img
                     src={proj.image}
                     alt={`${proj.title} by MM Interiors Hyderabad`}
-                    className="project-card__img"
+                    className="card__image"
                     loading="lazy"
                   />
                 </div>
-                <div className="project-card__body">
-                  <span className="project-card__category">{proj.categoryLabel}</span>
-                  <h3 className="project-card__title">{proj.title}</h3>
-                  <p className="project-card__desc">{proj.desc}</p>
-                  <div className="project-card__footer">
-                    <span className="project-card__location">📍 {proj.location}</span>
-                    <span className="project-card__link-text">Explore →</span>
-                  </div>
-                </div>
+                <h3 className="card__title">{proj.title}</h3>
+                <p className="project-card__meta">{proj.categoryLabel}, {proj.location}</p>
+                <p className="card__text">{proj.desc}</p>
+                <p className="project-card__note">{proj.badge}</p>
               </Link>
             ))}
           </div>
 
-          <div className="projects-gallery-link">
-            <Link to="/gallery" className="btn btn--secondary">
-              🖼️ Browse Full Gallery (25+ Photos)
-            </Link>
+          <div className="projects-more">
+            <Link to="/gallery" className="btn btn--secondary">Browse Full Gallery (25+ Photos)</Link>
           </div>
         </div>
-      </div>
+      </section>
 
       <CTASection
         title="Inspired by Our Projects?"
         description="Share your floor plan and interior preferences with our design team for a customized layout and estimate."
         ctaText="Book Free Consultation"
-        variant="dark"
       />
     </>
   );

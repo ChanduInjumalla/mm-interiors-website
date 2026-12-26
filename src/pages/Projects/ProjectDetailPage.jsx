@@ -10,11 +10,13 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div style={{ marginTop: 'var(--header-height)', padding: 'var(--space-5xl) 0', textAlign: 'center' }}>
+      <div className="status-page">
         <div className="container">
           <h1>Project Not Found</h1>
-          <p style={{ color: 'var(--color-text-light)', marginTop: 'var(--space-md)' }}>This project does not exist or has been moved.</p>
-          <Link to="/interior-design-projects" className="btn btn--primary" style={{ marginTop: 'var(--space-xl)' }}>View All Projects</Link>
+          <p>This project does not exist or has been moved.</p>
+          <div className="button-row">
+            <Link to="/interior-design-projects" className="btn btn--primary">View All Projects</Link>
+          </div>
         </div>
       </div>
     );
@@ -23,16 +25,16 @@ export default function ProjectDetailPage() {
   return (
     <>
       <SEOHead overrides={{ title: project.title + ' | MM Interiors', description: project.description }} />
-      <div style={{ marginTop: 'var(--header-height)' }} className="container">
+      <div className="container">
         <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Projects', path: '/interior-design-projects' }, { label: project.title }]} />
       </div>
       <section className="section">
-        <div className="container container--narrow">
+        <div className="container"><div className="prose">
           <h1>{project.title}</h1>
-          <p style={{ color: 'var(--color-text-light)' }}>{project.description}</p>
-        </div>
+          <p>{project.description}</p>
+        </div></div>
       </section>
-      <CTASection title="Start Your Own Project" ctaText="Get Free Consultation" variant="dark" />
+      <CTASection title="Start Your Own Project" ctaText="Get Free Consultation" />
     </>
   );
 }
