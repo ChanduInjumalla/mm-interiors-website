@@ -1,6 +1,8 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import { CloseIcon } from '../../components/Icons/Icons';
 import CTASection from '../../components/CTA/CTASection';
 import { getAllPhotos } from '../../data/businessInfo';
 import './GalleryPage.css';
@@ -22,6 +24,13 @@ export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
 
+  useEffect(() => {
+    if (!lightboxPhoto) return;
+    const onKeyDown = (e) => e.key === 'Escape' && setLightboxPhoto(null);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxPhoto]);
+
   const allPhotos = useMemo(() => getAllPhotos(), []);
   
   const filteredPhotos = useMemo(() => {
@@ -34,23 +43,19 @@ export default function GalleryPage() {
       <SEOHead />
       <div className="container"><Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Gallery' }]} /></div>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">Photo Gallery</span>
-            <h2>Our Work in Pictures</h2>
-            <div className="divider divider--center"></div>
-            <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)', maxWidth: '600px', margin: '0 auto' }}>
-              Browse genuine photographs from our completed interior projects across Hyderabad.
-            </p>
-          </div>
+      <PageIntro title="Our Work in Pictures">
+        <p>Browse genuine photographs from our completed interior projects across Hyderabad.</p>
+      </PageIntro>
 
-          {/* Category Filters */}
-          <div className="gallery-filters">
+      <section className="section section--flush-top">
+        <div className="container">
+          <div className="filters" role="group" aria-label="Filter photos">
             {CATEGORIES.map(cat => (
               <button
                 key={cat.key}
-                className={`gallery-filter ${activeCategory === cat.key ? 'gallery-filter--active' : ''}`}
+                type="button"
+                className={`filters__btn ${activeCategory === cat.key ? 'is-active' : ''}`}
+                aria-pressed={activeCategory === cat.key}
                 onClick={() => setActiveCategory(cat.key)}
               >
                 {cat.label}
@@ -58,50 +63,38 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          {/* Photo Grid */}
           <div className="gallery-grid">
-            {filteredPhotos.map((photo, index) => (
-              <div 
-                key={`${photo.src}-${index}`} 
+            {filteredPhotos.map((photo) => (
+              <button
+                key={photo.src}
+                type="button"
                 className="gallery-item"
                 onClick={() => setLightboxPhoto(photo)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setLightboxPhoto(photo)}
               >
-                <img 
-                  src={photo.src} 
-                  alt={photo.alt} 
-                  loading="lazy"
-                  className="gallery-item__image"
-                />
-                <div className="gallery-item__overlay">
-                  <span className="gallery-item__zoom">View</span>
-                </div>
-              </div>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+              </button>
             ))}
           </div>
-          
+
           {filteredPhotos.length === 0 && (
-            <p style={{ textAlign: 'center', color: 'var(--color-text-light)', padding: 'var(--space-3xl) 0' }}>
-              No photos in this category yet. Check back soon!
-            </p>
+            <p className="gallery-empty">No photos in this category yet. Check back soon.</p>
           )}
         </div>
       </section>
 
-      {/* Lightbox */}
       {lightboxPhoto && (
-        <div className="gallery-lightbox" onClick={() => setLightboxPhoto(null)}>
-          <div className="gallery-lightbox__content" onClick={e => e.stopPropagation()}>
-            <button className="gallery-lightbox__close" onClick={() => setLightboxPhoto(null)} aria-label="Close">×</button>
-            <img src={lightboxPhoto.src} alt={lightboxPhoto.alt} className="gallery-lightbox__image" />
-            <p className="gallery-lightbox__caption">{lightboxPhoto.alt}</p>
-          </div>
+        <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={lightboxPhoto.alt} onClick={() => setLightboxPhoto(null)}>
+          <button type="button" className="gallery-lightbox__close" onClick={() => setLightboxPhoto(null)} aria-label="Close" autoFocus>
+            <CloseIcon size={26} />
+          </button>
+          <figure onClick={e => e.stopPropagation()}>
+            <img src={lightboxPhoto.src} alt={lightboxPhoto.alt} />
+            <figcaption>{lightboxPhoto.alt}</figcaption>
+          </figure>
         </div>
       )}
 
-      <CTASection title="Like What You See?" description="Contact us to discuss your own home interior project." ctaText="Get Free Consultation" variant="dark" />
+      <CTASection title="Like What You See?" description="Contact us to discuss your own home interior project." ctaText="Get Free Consultation" />
     </>
   );
 }
