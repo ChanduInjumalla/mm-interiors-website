@@ -1,6 +1,7 @@
 .footer { padding: clamp(2.5rem, 2rem + 3vw, 5rem) 0 1.75rem; background: var(--color-bg-dark); color: #BCD2DB; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 2.5rem 1.75rem; }
-.footer__logo { display: inline-block; color: #fff; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.footer__logo { display: inline-grid; gap: 0.875rem; color: #fff; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.footer__logo img { width: auto; height: 5rem; }
 .footer__logo b { color: var(--color-sun); font-weight: 700; }
 .footer__tagline { max-width: 19rem; margin: 1rem 0 1.25rem; font-size: var(--fs-small); }
 .footer__contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }

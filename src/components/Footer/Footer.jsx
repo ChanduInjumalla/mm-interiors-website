@@ -21,7 +21,8 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="footer__col footer__brand">
             <Link to="/" className="footer__logo">
-              <b>MM</b> Interiors
+              <img src="/images/mm-logo.png" alt="" width="298" height="240" loading="lazy" />
+              <span><b>MM</b> Interiors</span>
             </Link>
             <p className="footer__tagline">
               Home interior designers in Hyderabad. Complete home interiors from design to execution.
