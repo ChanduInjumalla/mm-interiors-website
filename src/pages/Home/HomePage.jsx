@@ -11,6 +11,13 @@ import { getHomepageFaqs } from '../../data/faqs';
 import { trackCTAClick } from '../../utils/analytics';
 import './HomePage.css';
 
+const HERO_ROOMS = [
+  { name: 'Living Room', image: '/images/hero-home.jpg' },
+  { name: 'Kitchen', image: '/images/kitchen/kitchen-1.jpg' },
+  { name: 'Bedroom', image: '/images/bedroom/bedroom-1.jpg' },
+  { name: 'Pooja Room', image: '/images/pooja-room/pooja-1.jpg' },
+];
+
 const TRUST_POINTS = [
   { value: 'Hyderabad', label: 'Based & Operating' },
   { value: 'End-to-End', label: 'Design & Execution' },
@@ -49,6 +56,7 @@ export default function HomePage() {
         imageAlt="Complete home interior design project by MM Interiors in Hyderabad"
         imageSrc="/images/hero-home.jpg"
         showConsultationCard={true}
+        rooms={HERO_ROOMS}
       />
 
       {/* Trust strip */}
