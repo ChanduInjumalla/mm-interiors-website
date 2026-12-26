@@ -145,7 +145,14 @@ export default function Header() {
         {/* Brand Logo */}
         <Link to="/" className="header__logo" aria-label="MM Interiors Home">
           <img src="/images/mm-logo.png" alt="" width="298" height="240" className="header__logo-mark" />
-          <span className="header__logo-name"><b>MM</b> Interiors</span>
+          <span className="header__logo-name">
+            <b>MM</b>
+            <svg viewBox="0 0 60 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 18C16 9 37 2 60 1 40 5 20 11 0 18z" fill="#FF1B21" />
+              <path d="M6 20C22 13 41 7 60 5.5 42 9 24 14 6 20z" fill="#00BFFF" />
+            </svg>
+            <span>Interiors</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
