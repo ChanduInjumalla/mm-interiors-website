@@ -2,16 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { trackCTAClick, trackPhoneClick, trackWhatsAppClick } from '../../utils/analytics';
 import { businessInfo } from '../../data/businessInfo';
+import { ChevronIcon, PhoneIcon, WhatsAppIcon } from '../Icons/Icons';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
 import './Header.css';
 
 /**
- * Header — Premium architectural navigation
- * 
- * Desktop: Logo left | Nav center | CTAs right
- * Services mega menu: 2-column layout
- * Sticky with scroll transition
- * Mobile: hamburger with accordion
+ * Header: fixed site navigation.
+ *
+ * Desktop: wordmark, navigation with two-column menus, contact actions.
+ * Below 1100px: wordmark, call button and a full-height menu.
  */
 
 const PHONE = `+91${businessInfo.phone.primary}`;
@@ -59,15 +58,15 @@ const navItems = [
     label: 'More',
     path: '#',
     megaMenu: true,
-    footerLink: { label: 'Explore All Collections & Guides →', path: '/interior-materials-hyderabad' },
+    footerLink: { label: 'Explore All Collections & Guides', path: '/interior-materials-hyderabad' },
     columns: [
       {
         heading: 'Showcase & Inspiration',
         items: [
           { label: 'Interior Design Projects', path: '/interior-design-projects' },
-          { label: 'Before & After Slider', path: '/before-after-home-interiors-hyderabad' },
+          { label: 'Before & After Slider', path: '/before-after-interiors-hyderabad' },
           { label: 'Photo Gallery', path: '/gallery' },
-          { label: 'Style Quiz & Inspiration', path: '/inspiration' },
+          { label: 'Style Quiz & Inspiration', path: '/interior-design-inspiration-hyderabad' },
           { label: 'Customer Reviews', path: '/interior-design-reviews-hyderabad' },
         ],
       },
@@ -145,14 +144,8 @@ export default function Header() {
       <div className="header__inner">
         {/* Brand Logo */}
         <Link to="/" className="header__logo" aria-label="MM Interiors Home">
-          <span className="header__logo-content">
-            <span className="header__logo-name">
-              <span className="header__logo-mm">MM</span>
-              <span className="header__logo-sep" />
-              <span className="header__logo-word">Interiors</span>
-            </span>
-            <span className="header__logo-tagline">Design · Build · Deliver</span>
-          </span>
+          <span className="header__logo-name"><b>MM</b> Interiors</span>
+          <span className="header__logo-tagline">Design · Build · Deliver</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -161,9 +154,9 @@ export default function Header() {
             {navItems.map((item, index) => (
               <li
                 key={item.label}
-                className={`header__nav-item ${(item.megaMenu || item.dropdown) ? 'has-dropdown' : ''}`}
-                onMouseEnter={() => (item.megaMenu || item.dropdown) && handleMouseEnter(index)}
-                onMouseLeave={() => (item.megaMenu || item.dropdown) && handleMouseLeave()}
+                className={`header__nav-item ${item.megaMenu ? 'has-dropdown' : ''}`}
+                onMouseEnter={() => item.megaMenu && handleMouseEnter(index)}
+                onMouseLeave={() => item.megaMenu && handleMouseLeave()}
               >
                 <Link
                   to={item.path}
@@ -171,10 +164,8 @@ export default function Header() {
                   onClick={(e) => item.path === '#' && e.preventDefault()}
                 >
                   {item.label}
-                  {(item.megaMenu || item.dropdown) && (
-                    <svg className="header__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                      <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                  {item.megaMenu && (
+                    <ChevronIcon className="header__chevron" />
                   )}
                 </Link>
 
@@ -201,28 +192,10 @@ export default function Header() {
                       ))}
                       <div className="header__mega-footer">
                         <Link to={item.footerLink?.path || "/services"} className="header__mega-all">
-                          {item.footerLink?.label || "View All Services →"}
+                          {item.footerLink?.label || "View All Services"}
                         </Link>
                       </div>
                     </div>
-                  </div>
-                )}
-
-                {/* Simple Dropdown (More) */}
-                {item.dropdown && activeDropdown === index && (
-                  <div className="header__dropdown"
-                    onMouseEnter={() => handleMouseEnter(index)}
-                    onMouseLeave={handleMouseLeave}
-                  >
-                    <ul className="header__dropdown-list">
-                      {item.dropdown.map((sub) => (
-                        <li key={sub.path}>
-                          <Link to={sub.path} className="header__dropdown-link">
-                            {sub.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 )}
               </li>
@@ -232,31 +205,33 @@ export default function Header() {
 
         {/* Desktop CTAs */}
         <div className="header__ctas">
-          <a
-            href={`tel:${PHONE}`}
-            className="header__cta-btn header__cta-btn--secondary"
-            onClick={trackPhoneClick}
-          >
-            Call Now
+          <LanguageSwitcher />
+          <a href={`tel:${PHONE}`} className="header__contact" onClick={trackPhoneClick} aria-label="Call Now">
+            <PhoneIcon />
+            <span>{businessInfo.phone.primaryFormatted}</span>
           </a>
           <a
             href={WHATSAPP_URL}
-            className="header__cta-btn header__cta-btn--secondary"
+            className="header__contact"
             target="_blank"
             rel="noopener noreferrer"
             onClick={trackWhatsAppClick}
+            aria-label="WhatsApp"
           >
-            WhatsApp
+            <WhatsAppIcon />
           </a>
           <Link
             to="/get-free-quote"
-            className="header__cta-btn header__cta-btn--primary"
+            className="btn btn--primary header__quote"
             onClick={() => trackCTAClick('Get Quote - Header')}
           >
             Get Quote
           </Link>
-          <LanguageSwitcher />
         </div>
+
+        <a href={`tel:${PHONE}`} className="header__call-mobile" onClick={trackPhoneClick} aria-label="Call Now">
+          <PhoneIcon size={20} />
+        </a>
 
         {/* Mobile Hamburger */}
         <button
@@ -265,7 +240,7 @@ export default function Header() {
           aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMobileOpen}
         >
-          <span /><span /><span />
+          <span /><span />
         </button>
       </div>
 
@@ -286,15 +261,13 @@ export default function Header() {
                   >
                     {item.label}
                   </Link>
-                  {(item.megaMenu || item.dropdown) && (
+                  {item.megaMenu && (
                     <button
                       className={`header__mobile-toggle ${activeDropdown === index ? 'is-open' : ''}`}
                       onClick={() => toggleMobileDropdown(index)}
                       aria-label={`Toggle ${item.label} submenu`}
                     >
-                      <svg width="12" height="7" viewBox="0 0 12 7" fill="none">
-                        <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
+                      <ChevronIcon size={12} />
                     </button>
                   )}
                 </div>
@@ -333,34 +306,19 @@ export default function Header() {
                     )}
                   </div>
                 )}
-                {activeDropdown === index && item.dropdown && (
-                  <ul className="header__mobile-sub">
-                    {item.dropdown.map((sub) => (
-                      <li key={sub.path}>
-                        <Link
-                          to={sub.path}
-                          className="header__mobile-sub-link"
-                          onClick={() => setIsMobileOpen(false)}
-                        >
-                          {sub.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
           </ul>
 
           {/* Mobile CTAs */}
           <div className="header__mobile-ctas">
-            <a href={`tel:${PHONE}`} className="header__mobile-cta" onClick={trackPhoneClick}>
-              📞 Call Now
+            <a href={`tel:${PHONE}`} className="btn btn--secondary" onClick={trackPhoneClick}>
+              <PhoneIcon /> Call Now
             </a>
-            <a href={WHATSAPP_URL} className="header__mobile-cta" target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppClick}>
-              💬 WhatsApp
+            <a href={WHATSAPP_URL} className="btn btn--secondary" target="_blank" rel="noopener noreferrer" onClick={trackWhatsAppClick}>
+              <WhatsAppIcon /> WhatsApp
             </a>
-            <Link to="/get-free-quote" className="header__mobile-cta header__mobile-cta--primary" onClick={() => setIsMobileOpen(false)}>
+            <Link to="/get-free-quote" className="btn btn--primary" onClick={() => setIsMobileOpen(false)}>
               Get Free Quote
             </Link>
             <LanguageSwitcher />
