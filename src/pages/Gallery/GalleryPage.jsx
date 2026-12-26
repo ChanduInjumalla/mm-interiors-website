@@ -7,6 +7,31 @@ import CTASection from '../../components/CTA/CTASection';
 import { getAllPhotos } from '../../data/businessInfo';
 import './GalleryPage.css';
 
+/**
+ * Photos come in groups of nine: one large and eight small, which fills every
+ * row at 2, 3 and 4 columns. In a shorter last group the final photo is
+ * widened so the grid always ends on a full row.
+ */
+function tileProps(index, total) {
+  const groupStart = Math.floor((total - 1) / 9) * 9;
+  const rest = total - groupStart;
+  const isLarge = index % 9 === 0 && (index < groupStart || rest >= 5);
+  const classes = ['gallery-item'];
+  if (isLarge) classes.push(index % 18 === 0 ? 'gallery-item--large' : 'gallery-item--large gallery-item--right');
+  if (index !== total - 1 || rest === 9) return { className: classes.join(' ') };
+
+  const cells = rest >= 5 ? rest + 3 : rest;
+  const span = (columns) => columns - ((cells - 1) % columns);
+  classes.push('gallery-item--last');
+  [2, 3, 4].forEach((columns) => {
+    if (span(columns) === columns) classes.push(`gallery-item--full-${columns}`);
+  });
+  return {
+    className: classes.join(' '),
+    style: { '--span-2': span(2), '--span-3': span(3), '--span-4': span(4) },
+  };
+}
+
 const CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'kitchen', label: 'Kitchen' },
@@ -64,11 +89,11 @@ export default function GalleryPage() {
           </div>
 
           <div className="gallery-grid">
-            {filteredPhotos.map((photo) => (
+            {filteredPhotos.map((photo, index) => (
               <button
                 key={photo.src}
                 type="button"
-                className="gallery-item"
+                {...tileProps(index, filteredPhotos.length)}
                 onClick={() => setLightboxPhoto(photo)}
               >
                 <img src={photo.src} alt={photo.alt} loading="lazy" />
