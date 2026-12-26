@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../../components/SEO/SEOHead';
 import HeroSection from '../../components/Hero/HeroSection';
 import CTASection from '../../components/CTA/CTASection';
+import ConsultationPopup from '../../components/ConsultationPopup/ConsultationPopup';
 import FAQSection from '../../components/FAQ/FAQSection';
 import SectionHead from '../../components/SectionHead/SectionHead';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
@@ -35,6 +36,7 @@ export default function HomePage() {
   return (
     <>
       <SEOHead />
+      <ConsultationPopup />
 
       {/* Hero */}
       <HeroSection
