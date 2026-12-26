@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import { trackPhoneClick, trackWhatsAppClick } from '../../utils/analytics';
 import { businessInfo } from '../../data/businessInfo';
+import { PhoneIcon, WhatsAppIcon } from '../Icons/Icons';
 import './Footer.css';
 
 /**
- * Footer — Dark, elegant, grouped links
- * Per Blueprint page 69: Brand, Home Interiors, Services, Projects, Resources, Contact
- * Bottom bar: Privacy, Terms, copyright, social links
+ * Footer: brand and contact on the left, grouped site links, legal bar.
  */
 
 const PHONE = `+91${businessInfo.phone.primary}`;
@@ -22,8 +21,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="footer__col footer__brand">
             <Link to="/" className="footer__logo">
-              <span className="footer__logo-text">MM</span>
-              <span className="footer__logo-sub">Interiors</span>
+              <b>MM</b> Interiors
             </Link>
             <p className="footer__tagline">
               Home interior designers in Hyderabad. Complete home interiors from design to execution.
@@ -34,7 +32,7 @@ export default function Footer() {
                 className="footer__contact-link"
                 onClick={trackPhoneClick}
               >
-                📞 {PHONE.replace('+91', '+91 ')}
+                <PhoneIcon /> +91 {businessInfo.phone.primaryFormatted}
               </a>
               <a 
                 href={`https://wa.me/${WHATSAPP}`} 
@@ -43,14 +41,14 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 onClick={trackWhatsAppClick}
               >
-                💬 WhatsApp
+                <WhatsAppIcon /> WhatsApp
               </a>
             </div>
           </div>
 
           {/* Home Interiors */}
           <div className="footer__col">
-            <h4 className="footer__heading">Home Interiors</h4>
+            <h3 className="footer__heading">Home Interiors</h3>
             <ul className="footer__list">
               <li><Link to="/home-interiors-hyderabad">Full Home Interiors</Link></li>
               <li><Link to="/2bhk-interior-design-hyderabad">2BHK Interiors</Link></li>
@@ -62,7 +60,7 @@ export default function Footer() {
 
           {/* Services */}
           <div className="footer__col">
-            <h4 className="footer__heading">Services</h4>
+            <h3 className="footer__heading">Services</h3>
             <ul className="footer__list">
               <li><Link to="/modular-kitchen-design-hyderabad">Modular Kitchen</Link></li>
               <li><Link to="/wardrobe-design-hyderabad">Wardrobes</Link></li>
@@ -76,19 +74,19 @@ export default function Footer() {
 
           {/* Projects */}
           <div className="footer__col">
-            <h4 className="footer__heading">Projects</h4>
+            <h3 className="footer__heading">Projects</h3>
             <ul className="footer__list">
               <li><Link to="/interior-design-projects">Selected Projects</Link></li>
-              <li><Link to="/before-after-home-interiors-hyderabad">Before & After Slider</Link></li>
+              <li><Link to="/before-after-interiors-hyderabad">Before & After Slider</Link></li>
               <li><Link to="/gallery">Photo Gallery</Link></li>
-              <li><Link to="/inspiration">Style Quiz & Inspiration</Link></li>
+              <li><Link to="/interior-design-inspiration-hyderabad">Style Quiz & Inspiration</Link></li>
               <li><Link to="/interior-design-reviews-hyderabad">Reviews</Link></li>
             </ul>
           </div>
 
           {/* Resources & Trust */}
           <div className="footer__col">
-            <h4 className="footer__heading">Guides & Trust</h4>
+            <h3 className="footer__heading">Guides & Trust</h3>
             <ul className="footer__list">
               <li><Link to="/interior-design-cost-hyderabad">Cost Calculator</Link></li>
               <li><Link to="/interior-materials-hyderabad">Materials Guide</Link></li>
@@ -101,7 +99,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="footer__col">
-            <h4 className="footer__heading">Contact</h4>
+            <h3 className="footer__heading">Contact</h3>
             <ul className="footer__list">
               <li>
                 <a href={`tel:${PHONE}`} onClick={trackPhoneClick}>
@@ -136,9 +134,7 @@ export default function Footer() {
           </p>
           <div className="footer__legal">
             <Link to="/privacy-policy">Privacy Policy</Link>
-            <span className="footer__divider">·</span>
             <Link to="/terms-and-conditions">Terms</Link>
-            <span className="footer__divider">·</span>
             <Link to="/refund-cancellation">Refund Policy</Link>
           </div>
         </div>
