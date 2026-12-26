@@ -47,7 +47,7 @@ export default function HomePage() {
 
       {/* Hero */}
       <HeroSection
-        h1="Your Hyderabad Home. Designed, Built, Delivered."
+        h1={<>Your Hyderabad Home. <span>Designed, Built, Delivered.</span></>}
         description="End-to-end home interiors without the hassle."
         ctaText="Book Free Consultation"
         ctaLink="/get-free-quote"
