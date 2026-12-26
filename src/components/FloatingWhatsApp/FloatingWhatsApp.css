@@ -17,8 +17,7 @@
   width: min(19rem, calc(100vw - 2rem));
   padding: 1.25rem;
   background: #fff;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius);
+  border-radius: var(--radius-tile);
   box-shadow: var(--shadow-pop);
   animation: wa-bubble 220ms ease;
 }
@@ -31,7 +30,8 @@
 .floating-wa__bubble-msg { margin: 0.75rem 0 1rem; color: var(--color-text-light); font-size: var(--fs-small); line-height: 1.5; }
 .floating-wa__bubble-cta { min-height: 44px; }
 
-@media (max-width: 768px) {
-  .floating-wa__btn { width: 52px; height: 52px; }
-  .floating-wa__bubble { display: none; }
+/* The header and the contact bar carry WhatsApp on smaller screens. Here the
+   side margin is wide enough for the button to sit clear of the content. */
+@media (max-width: 1599px) {
+  .floating-wa { display: none; }
 }

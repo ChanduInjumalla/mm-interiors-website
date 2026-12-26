@@ -13,20 +13,7 @@ export default function FloatingWhatsApp() {
     // Show button after 1.5 seconds
     const btnTimer = setTimeout(() => setIsVisible(true), 1500);
 
-    // Show chat bubble after 4 seconds (only once per session)
-    const bubbleShown = sessionStorage.getItem('wa_bubble_shown');
-    let bubbleTimer;
-    if (!bubbleShown) {
-      bubbleTimer = setTimeout(() => {
-        setShowBubble(true);
-        sessionStorage.setItem('wa_bubble_shown', '1');
-      }, 4000);
-    }
-
-    return () => {
-      clearTimeout(btnTimer);
-      if (bubbleTimer) clearTimeout(bubbleTimer);
-    };
+    return () => clearTimeout(btnTimer);
   }, []);
 
   const whatsappUrl = businessInfo.whatsapp.messageLink(
@@ -43,8 +30,12 @@ export default function FloatingWhatsApp() {
   if (!isVisible) return null;
 
   return (
-    <div className="floating-wa">
-      {/* Chat-style greeting bubble */}
+    <div
+      className="floating-wa"
+      onMouseEnter={() => setShowBubble(true)}
+      onMouseLeave={() => setShowBubble(false)}
+    >
+      {/* Greeting bubble, opened by pointing at the button */}
       {showBubble && !bubbleDismissed && (
         <div className="floating-wa__bubble">
           <button
