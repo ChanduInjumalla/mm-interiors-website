@@ -4,6 +4,7 @@ import HeroSection from '../../components/Hero/HeroSection';
 import CTASection from '../../components/CTA/CTASection';
 import ConsultationPopup from '../../components/ConsultationPopup/ConsultationPopup';
 import FAQSection from '../../components/FAQ/FAQSection';
+import ReelFan from '../../components/ReelFan/ReelFan';
 import SectionHead from '../../components/SectionHead/SectionHead';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import { getHomepageServices, bhkTypes } from '../../data/services';
@@ -34,7 +35,8 @@ const PROCESS_STEPS = [
 
 /**
  * HomePage: primary local entry page.
- * Hero, trust strip, full-home feature, services, process, home types,
+ * Hero, trust strip, full-home feature, services, process,
+ * Instagram videos, home types,
  * cost guidance, service area, FAQ, consultation.
  */
 export default function HomePage() {
@@ -147,6 +149,13 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
+
+      {/* Newest Instagram videos */}
+      <ReelFan
+        title="Latest Videos From Our Projects"
+        description="See our newest homes and finishes, straight from our Instagram."
+        account="the.mminteriors"
+      />
 
       {/* Home types */}
       <section className="section">
