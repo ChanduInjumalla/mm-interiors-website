@@ -3,8 +3,8 @@ import HeroConsultationCard from './HeroConsultationCard';
 import './HeroSection.css';
 
 /**
- * HeroSection: full-width photograph with headline and actions, and the
- * consultation form alongside on larger screens.
+ * HeroSection: headline, photograph and consultation form in three tiles.
+ * On phones the form opens as a sheet from its own button.
  */
 export default function HeroSection({ 
   h1, 
@@ -20,43 +20,28 @@ export default function HeroSection({
 }) {
   return (
     <section className={`hero ${className}`}>
-      <div className="hero__bg">
-        {imageSrc ? (
-          <img 
-            src={imageSrc} 
-            alt={imageAlt || h1} 
-            className="hero__image"
-            fetchPriority="high"
-          />
-        ) : (
-          <div className="hero__placeholder">
-            <span>{imageAlt || 'MM Interiors Project Photography'}</span>
+      <div className="container hero__grid">
+        <div className="hero__text">
+          <h1 className="hero__title">{h1}</h1>
+          {description && <p className="hero__description">{description}</p>}
+          <div className="hero__actions">
+            {ctaText && <Link to={ctaLink} className="btn btn--white btn--lg">{ctaText}</Link>}
+            {secondaryCtaText && secondaryCtaLink && (
+              <Link to={secondaryCtaLink} className="btn btn--ghost btn--lg">{secondaryCtaText}</Link>
+            )}
           </div>
-        )}
-        <div className="hero__overlay"></div>
-      </div>
-      
-      <div className="container hero__content">
-        <h1 className="hero__title">{h1}</h1>
-        {description && <p className="hero__description">{description}</p>}
-        <div className="hero__actions">
-          {ctaText && (
-            <Link to={ctaLink} className="btn btn--white btn--lg">
-              {ctaText}
-            </Link>
-          )}
-          {secondaryCtaText && secondaryCtaLink && (
-            <Link 
-              to={secondaryCtaLink} 
-              className="btn btn--ghost btn--lg"
-            >
-              {secondaryCtaText}
-            </Link>
+        </div>
+
+        <div className="hero__photo">
+          {imageSrc ? (
+            <img src={imageSrc} alt={imageAlt || h1} className="hero__image" fetchPriority="high" />
+          ) : (
+            <div className="hero__placeholder"><span>{imageAlt || 'MM Interiors Project Photography'}</span></div>
           )}
         </div>
-      </div>
 
-      {showConsultationCard && <HeroConsultationCard />}
+        {showConsultationCard && <HeroConsultationCard />}
+      </div>
     </section>
   );
 }
