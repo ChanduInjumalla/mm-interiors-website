@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
+import { CheckIcon, ChevronIcon } from '../Icons/Icons';
 import './LanguageSwitcher.css';
 
 export const LANGUAGES = [
-  { code: 'en', name: 'English', native: 'English', flag: '🇬🇧', short: 'EN' },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు', flag: '🇮🇳', short: 'తె' },
-  { code: 'hi', name: 'Hindi', native: 'हिंदी', flag: '🇮🇳', short: 'हि' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳', short: 'த' },
+  { code: 'en', name: 'English', native: 'English', short: 'EN' },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు', short: 'తె' },
+  { code: 'hi', name: 'Hindi', native: 'हिंदी', short: 'हि' },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', short: 'த' },
 ];
 
 export default function LanguageSwitcher({ className = '' }) {
@@ -105,15 +106,12 @@ export default function LanguageSwitcher({ className = '' }) {
           </svg>
         </span>
         <span className="lang-switcher__current-name">{activeLanguage.native}</span>
-        <svg className="lang-switcher__chevron" width="8" height="5" viewBox="0 0 10 6" fill="none">
-          <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
+        <ChevronIcon className="lang-switcher__chevron" />
       </button>
 
       {/* Language Dropdown Menu */}
       {isOpen && (
-        <div className="lang-switcher__dropdown" role="menu">
-          <div className="lang-switcher__header">Select Language</div>
+        <div className="lang-switcher__dropdown" role="menu" aria-label="Select Language">
           <ul className="lang-switcher__list">
             {LANGUAGES.map((lang) => (
               <li key={lang.code}>
@@ -123,17 +121,12 @@ export default function LanguageSwitcher({ className = '' }) {
                   onClick={() => handleSelectLanguage(lang.code)}
                   role="menuitem"
                 >
-                  <span className="lang-switcher__option-flag">{lang.flag}</span>
                   <div className="lang-switcher__option-text">
                     <span className="lang-switcher__option-native">{lang.native}</span>
                     <span className="lang-switcher__option-en">{lang.name}</span>
                   </div>
                   {currentLang === lang.code && (
-                    <span className="lang-switcher__check">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B8976A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
+                    <CheckIcon size={16} />
                   )}
                 </button>
               </li>
