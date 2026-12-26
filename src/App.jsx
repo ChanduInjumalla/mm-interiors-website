@@ -12,8 +12,6 @@ import { routes } from './routes';
 import { initAnalytics, trackPageView } from './utils/analytics';
 import { getSeoData } from './utils/seo';
 import './styles/global.css';
-import './styles/animations.css';
-import './styles/mobile-responsive.css';
 
 /**
  * ErrorBoundary — Catches runtime errors and displays fallback UI
@@ -35,43 +33,20 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{
-          padding: '4rem 2rem',
-          textAlign: 'center',
-          fontFamily: 'Inter, sans-serif',
-          marginTop: '72px',
-        }}>
-          <h1 style={{ color: '#C62828', marginBottom: '1rem' }}>Something went wrong</h1>
-          <p style={{ color: '#6B6B6B', marginBottom: '1rem' }}>
-            {this.state.error?.message || 'An unexpected error occurred.'}
-          </p>
-          <pre style={{
-            textAlign: 'left',
-            maxWidth: '600px',
-            margin: '0 auto',
-            padding: '1rem',
-            background: '#f5f5f5',
-            borderRadius: '8px',
-            fontSize: '0.75rem',
-            overflow: 'auto',
-          }}>
-            {this.state.error?.stack}
-          </pre>
-          <button
-            onClick={() => { this.setState({ hasError: false, error: null }); window.location.href = '/'; }}
-            style={{
-              marginTop: '2rem',
-              padding: '0.75rem 1.75rem',
-              background: '#1B3A5C',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              fontSize: '1rem',
-            }}
-          >
-            Go to Home
-          </button>
+        <div className="status-page">
+          <div className="container">
+            <h1>Something went wrong</h1>
+            <p>Please go back to the home page and try again, or call us if the problem continues.</p>
+            <div className="button-row">
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={() => { this.setState({ hasError: false, error: null }); window.location.href = '/'; }}
+              >
+                Go to Home
+              </button>
+            </div>
+          </div>
         </div>
       );
     }
@@ -113,16 +88,13 @@ function PageLoader() {
  * AppLayout — Global shell with Header, Footer, MobileBottomBar
  */
 function AppLayout() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
-
   return (
     <>
       <ScrollToTop />
       <PageTracker />
       <StructuredData />
       <Header />
-      <main id="main-content" className={isHomePage ? 'main--home' : 'main--inner'}>
+      <main id="main-content">
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <Routes>

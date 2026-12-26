@@ -1,11 +1,11 @@
 {
-  "name": "MM Interiors — Interior Designers in Hyderabad",
+  "name": "MM Interiors | Interior Designers in Hyderabad",
   "short_name": "MM Interiors",
   "description": "Premium home interior designers in Hyderabad. Modular kitchens, wardrobes, living rooms, bedrooms, false ceilings and complete home interiors.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1F1F1D",
-  "theme_color": "#1F1F1D",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "orientation": "portrait-primary",
   "icons": [
     {
