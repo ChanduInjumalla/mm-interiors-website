@@ -13,7 +13,7 @@ export default function GetQuotePage() {
 
       <section className="section page-intro">
         <div className="container contact-layout">
-          <div>
+          <div className="contact-layout__info">
             <h1 className="page-intro__title">Get a Free Interior Design Quote</h1>
             <p className="contact-layout__lead">
               Share your requirements and we will get back to you with guidance for your home
