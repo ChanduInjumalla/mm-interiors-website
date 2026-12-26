@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import SectionHead from '../../components/SectionHead/SectionHead';
 import CTASection from '../../components/CTA/CTASection';
 import FAQSection from '../../components/FAQ/FAQSection';
 import RelatedPages from '../../components/RelatedPages/RelatedPages';
@@ -29,61 +31,43 @@ export default function CurtainsBlindsPage() {
       </div>
 
       {/* Intro */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4xl)', alignItems: 'start' }}>
-            <div>
-              <span className="overline">Curtains & Blinds</span>
-              <h2>Window Treatments That Complete the Room</h2>
-              <div className="divider"></div>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>Curtains and blinds control light, add privacy and soften the overall room design. The right window treatment connects with your wall color, furniture and ceiling design.</p>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>We help select fabrics, styles and hardware that complement your interior while managing natural light.</p>
-            </div>
-            <div>
-              <img 
-                src="/images/bedroom/bedroom-1.jpg" 
-                alt="Curtains and blinds by MM Interiors Hyderabad" 
-                loading="lazy"
-                style={{ aspectRatio: '4/5', borderRadius: 'var(--radius-lg)', objectFit: 'cover', width: '100%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Window Treatments That Complete the Room"
+        image="/images/bedroom/bedroom-1.jpg"
+        imageAlt="Curtains and blinds by MM Interiors Hyderabad"
+      >
+        <p>Curtains and blinds control light, add privacy and soften the overall room design. The right window treatment connects with your wall color, furniture and ceiling design.</p>
+        <p>We help select fabrics, styles and hardware that complement your interior while managing natural light.</p>
+      </PageIntro>
 
       {/* What We Offer */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">What We Offer</span>
-            <h2>Window Treatment Options</h2>
-            <div className="divider divider--center"></div>
-          </div>
-          <div className="grid grid--3">
-            
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Curtains</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Fabric curtains in sheer, blackout, linen and custom print options.</p>
+          <SectionHead title="Window Treatment Options" />
+          <div className="features">
+            <div className="feature">
+              <h3>Curtains</h3>
+              <p>Fabric curtains in sheer, blackout, linen and custom print options.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Roller Blinds</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Clean, compact roller blinds for modern interiors and offices.</p>
+            <div className="feature">
+              <h3>Roller Blinds</h3>
+              <p>Clean, compact roller blinds for modern interiors and offices.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Venetian Blinds</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Wooden or aluminum venetian blinds for light control.</p>
+            <div className="feature">
+              <h3>Venetian Blinds</h3>
+              <p>Wooden or aluminum venetian blinds for light control.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Roman Blinds</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Fabric roman shades for an elegant, layered look.</p>
+            <div className="feature">
+              <h3>Roman Blinds</h3>
+              <p>Fabric roman shades for an elegant, layered look.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Track Systems</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Curtain tracks, rods and motorized systems for smooth operation.</p>
+            <div className="feature">
+              <h3>Track Systems</h3>
+              <p>Curtain tracks, rods and motorized systems for smooth operation.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Measurement & Install</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Precise measurement and professional installation.</p>
+            <div className="feature">
+              <h3>Measurement & Install</h3>
+              <p>Precise measurement and professional installation.</p>
             </div>
           </div>
         </div>
@@ -99,7 +83,6 @@ export default function CurtainsBlindsPage() {
         title="Ready for Your Curtains & Blinds Project?"
         description="Discuss your curtains & blinds requirements with our team."
         ctaText="Discuss Window Treatments"
-        variant="dark"
       />
     </>
   );

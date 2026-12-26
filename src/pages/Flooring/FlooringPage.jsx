@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import SectionHead from '../../components/SectionHead/SectionHead';
 import CTASection from '../../components/CTA/CTASection';
 import FAQSection from '../../components/FAQ/FAQSection';
 import RelatedPages from '../../components/RelatedPages/RelatedPages';
@@ -29,61 +31,44 @@ export default function FlooringPage() {
       </div>
 
       {/* Intro */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4xl)', alignItems: 'start' }}>
-            <div>
-              <span className="overline">Flooring</span>
-              <h2>The Foundation of Your Interior</h2>
-              <div className="divider"></div>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>Flooring sets the base for your entire interior. The right flooring material affects how rooms feel, how easy they are to maintain, and how they connect visually.</p>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>We guide flooring decisions as part of your interior project — material selection, room transitions and maintenance considerations.</p>
-            </div>
-            <div>
-              <img 
-                src="/images/bhk/villa.jpg" 
-                alt="Flooring design by MM Interiors Hyderabad" 
-                loading="lazy"
-                style={{ aspectRatio: '4/5', borderRadius: 'var(--radius-lg)', objectFit: 'cover', width: '100%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="The Foundation of Your Interior"
+        image="/images/bhk/villa.jpg"
+        imageAlt="Flooring design by MM Interiors Hyderabad"
+        wideImage
+      >
+        <p>Flooring sets the base for your entire interior. The right flooring material affects how rooms feel, how easy they are to maintain, and how they connect visually.</p>
+        <p>We guide flooring decisions as part of your interior project: material selection, room transitions and maintenance considerations.</p>
+      </PageIntro>
 
       {/* What We Offer */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">What We Offer</span>
-            <h2>Flooring Options</h2>
-            <div className="divider divider--center"></div>
-          </div>
-          <div className="grid grid--3">
-            
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Vitrified Tiles</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Durable, low-maintenance tile options for common areas.</p>
+          <SectionHead title="Flooring Options" />
+          <div className="features">
+            <div className="feature">
+              <h3>Vitrified Tiles</h3>
+              <p>Durable, low-maintenance tile options for common areas.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Wooden Flooring</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Engineered wood or laminate flooring for bedrooms and living areas.</p>
+            <div className="feature">
+              <h3>Wooden Flooring</h3>
+              <p>Engineered wood or laminate flooring for bedrooms and living areas.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Marble & Granite</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Natural stone flooring for premium homes and specific areas.</p>
+            <div className="feature">
+              <h3>Marble & Granite</h3>
+              <p>Natural stone flooring for premium homes and specific areas.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Vinyl Flooring</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Waterproof, comfortable and easy-to-install vinyl plank options.</p>
+            <div className="feature">
+              <h3>Vinyl Flooring</h3>
+              <p>Waterproof, comfortable and easy-to-install vinyl plank options.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Transitions</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Clean transitions between different flooring materials across rooms.</p>
+            <div className="feature">
+              <h3>Transitions</h3>
+              <p>Clean transitions between different flooring materials across rooms.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Maintenance</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Care and cleaning guidance for each flooring type.</p>
+            <div className="feature">
+              <h3>Maintenance</h3>
+              <p>Care and cleaning guidance for each flooring type.</p>
             </div>
           </div>
         </div>
@@ -99,7 +84,6 @@ export default function FlooringPage() {
         title="Ready for Your Flooring Project?"
         description="Discuss your flooring requirements with our team."
         ctaText="Discuss Flooring"
-        variant="dark"
       />
     </>
   );
