@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import { SearchIcon } from '../../components/Icons/Icons';
 import CTASection from '../../components/CTA/CTASection';
 import { getAllFaqs } from '../../data/faqs';
 import './FAQPage.css';
@@ -44,46 +46,34 @@ export default function FAQPage() {
         <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'FAQs' }]} />
       </div>
 
-      <section className="section">
-        <div className="container container--narrow">
-          <div className="section-header section-header--center">
-            <span className="overline">Instant Answers</span>
-            <h2>Frequently Asked Questions</h2>
-            <div className="divider divider--center"></div>
-            <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)', maxWidth: '600px', margin: '0 auto' }}>
-              Everything you need to know about pricing, materials, execution timelines, and warranties in Hyderabad.
-            </p>
-          </div>
+      <PageIntro title="Frequently Asked Questions">
+        <p>
+          Everything you need to know about pricing, materials, execution timelines and warranties
+          in Hyderabad.
+        </p>
+      </PageIntro>
 
-          {/* Search Box */}
-          <div className="faq-search-box">
-            <span className="faq-search-icon">🔍</span>
+      <section className="section section--flush-top">
+        <div className="container faq-page">
+          <div className="faq-search">
+            <SearchIcon size={20} />
             <input
-              type="text"
-              className="faq-search-input"
-              placeholder="Search by keyword (e.g. plywood, cost, 45 days, modular kitchen)..."
+              type="search"
+              className="form-input"
+              placeholder="Search by keyword, e.g. plywood, cost, modular kitchen"
+              aria-label="Search questions"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            {searchQuery && (
-              <button
-                type="button"
-                className="faq-search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-              >
-                ✕
-              </button>
-            )}
           </div>
 
-          {/* Category Tabs */}
-          <div className="faq-tabs">
+          <div className="filters" role="group" aria-label="Filter questions">
             {CATEGORY_TABS.map(tab => (
               <button
                 key={tab.key}
                 type="button"
-                className={`faq-tab ${activeCategory === tab.key ? 'is-active' : ''}`}
+                className={`filters__btn ${activeCategory === tab.key ? 'is-active' : ''}`}
+                aria-pressed={activeCategory === tab.key}
                 onClick={() => setActiveCategory(tab.key)}
               >
                 {tab.label}
@@ -91,42 +81,29 @@ export default function FAQPage() {
             ))}
           </div>
 
-          {/* Results Info */}
-          <div className="faq-results-count">
+          <p className="faq-count" aria-live="polite">
             Showing {filteredFaqs.length} {filteredFaqs.length === 1 ? 'question' : 'questions'}
             {searchQuery && ` for "${searchQuery}"`}
-          </div>
+          </p>
 
-          {/* FAQ Accordion List */}
           {filteredFaqs.length > 0 ? (
             <div className="faq-list">
               {filteredFaqs.map((faq, index) => {
                 const isOpen = openIndices.includes(index) || searchQuery.trim().length > 0;
                 return (
-                  <div
-                    key={index}
-                    className={`faq-item ${isOpen ? 'open' : ''}`}
-                  >
-                    <button
-                      className="faq-question"
-                      onClick={() => toggleFAQ(index)}
-                      aria-expanded={isOpen}
-                    >
+                  <div key={faq.question} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                    <button className="faq-question" onClick={() => toggleFAQ(index)} aria-expanded={isOpen}>
                       <span>{faq.question}</span>
-                      <span className="faq-icon" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                      <span className="faq-icon" aria-hidden="true" />
                     </button>
-                    {isOpen && (
-                      <div className="faq-answer">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
+                    <div className="faq-answer"><p>{faq.answer}</p></div>
                   </div>
                 );
               })}
             </div>
           ) : (
             <div className="faq-empty">
-              <h4>No matching questions found</h4>
+              <h3>No matching questions found</h3>
               <p>Try searching for a different keyword or contact our design team directly.</p>
               <button type="button" className="btn btn--secondary" onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}>
                 Reset Search
@@ -141,7 +118,6 @@ export default function FAQPage() {
         description="Our principal designer is available to answer all your home layout and budget questions."
         ctaText="Ask via WhatsApp"
         ctaLink="/contact"
-        variant="dark"
       />
     </>
   );
