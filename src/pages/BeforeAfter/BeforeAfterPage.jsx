@@ -1,5 +1,6 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
 import CTASection from '../../components/CTA/CTASection';
 import BeforeAfterSlider from '../../components/BeforeAfterSlider/BeforeAfterSlider';
 
@@ -38,18 +39,14 @@ export default function BeforeAfterPage() {
         <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Projects', path: '/interior-design-projects' }, { label: 'Before & After' }]} />
       </div>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">Interactive Transformations</span>
-            <h2>See the Real Transformation</h2>
-            <div className="divider divider--center"></div>
-            <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)', maxWidth: '650px', margin: '0 auto' }}>
-              Drag the slider on each card to see the transformation from raw site construction to handover-ready luxury interiors.
-            </p>
-          </div>
+      <PageIntro title="See the Real Transformation">
+        <p>Drag the slider on each card to see the transformation from raw site construction to handover-ready luxury interiors.</p>
+      </PageIntro>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 'var(--space-2xl)' }}>
+      <section className="section section--flush-top">
+        <div className="container">
+
+          <div className="grid grid--3 ba-grid">
             {TRANSFORMATIONS.map(item => (
               <BeforeAfterSlider
                 key={item.id}
@@ -68,7 +65,6 @@ export default function BeforeAfterPage() {
         title="Ready for Your Home Transformation?"
         description="Share your floor plan or current site photos. Our principal interior designer will help you visualize the complete makeover."
         ctaText="Plan My Transformation"
-        variant="dark"
       />
     </>
   );

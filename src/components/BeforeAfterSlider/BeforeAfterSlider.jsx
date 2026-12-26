@@ -59,7 +59,7 @@ export default function BeforeAfterSlider({
         {/* Before Image (Clipped Overlay) */}
         <div 
           className="ba-slider__overlay" 
-          style={{ width: `${sliderPos}%` }}
+          style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
         >
           <img 
             src={beforeImage} 
@@ -75,15 +75,20 @@ export default function BeforeAfterSlider({
           className="ba-slider__divider" 
           style={{ left: `${sliderPos}%` }}
           onMouseDown={handleMouseDown}
+          role="slider"
+          tabIndex={0}
+          aria-label="Compare before and after"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(sliderPos)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') setSliderPos((p) => Math.max(0, p - 5));
+            if (e.key === 'ArrowRight') setSliderPos((p) => Math.min(100, p + 5));
+          }}
         >
-          <div className="ba-slider__handle" aria-label="Drag to compare before and after">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 18 9 12 15 6" />
-              <polyline points="9 18 3 12 9 6" />
-            </svg>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="9 18 15 12 9 6" />
-              <polyline points="15 18 21 12 15 6" />
+          <div className="ba-slider__handle" aria-hidden="true">
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 1L1 6l5 5M14 1l5 5-5 5" />
             </svg>
           </div>
         </div>
@@ -91,10 +96,8 @@ export default function BeforeAfterSlider({
 
       {(title || description) && (
         <div className="ba-card__info">
-          <div className="ba-card__meta">
-            {location && <span className="ba-card__location">📍 {location}</span>}
-          </div>
-          {title && <h3 className="ba-card__title">{title}</h3>}
+          {title && <h3>{title}</h3>}
+          {location && <p className="ba-card__location">{location}</p>}
           {description && <p className="ba-card__desc">{description}</p>}
         </div>
       )}
