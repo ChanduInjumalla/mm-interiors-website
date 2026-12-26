@@ -13,28 +13,28 @@ const DEFAULT_OG_IMAGE = '/images/home/mm-interiors-hyderabad-og.jpg';
 export const seoData = {
   '/': {
     title: 'Interior Designers in Hyderabad | MM Interiors',
-    description: 'MM Interiors — trusted home interior designers in Hyderabad. Complete home interiors including modular kitchens, wardrobes, living rooms, bedrooms, false ceilings and more. Get a free consultation.',
+    description: 'MM Interiors, trusted home interior designers in Hyderabad. Complete home interiors including modular kitchens, wardrobes, living rooms, bedrooms, false ceilings and more. Get a free consultation.',
     h1: 'Home Interior Designers in Hyderabad',
     canonical: `${SITE_URL}/`,
     noindex: false,
   },
   '/about': {
     title: 'About MM Interiors | Home Interior Designers in Hyderabad',
-    description: 'Learn about MM Interiors — our design philosophy, team, experience and approach to creating beautiful homes in Hyderabad.',
+    description: 'Learn about MM Interiors: our design philosophy, team, experience and approach to creating beautiful homes in Hyderabad.',
     h1: 'About MM Interiors',
     canonical: `${SITE_URL}/about`,
     noindex: false,
   },
   '/services': {
     title: 'Interior Design Services in Hyderabad | MM Interiors',
-    description: 'Explore our complete range of interior design services in Hyderabad — from modular kitchens and wardrobes to false ceilings, wall finishes and full home interiors.',
+    description: 'Explore our complete range of interior design services in Hyderabad, from modular kitchens and wardrobes to false ceilings, wall finishes and full home interiors.',
     h1: 'Interior Design Services in Hyderabad',
     canonical: `${SITE_URL}/services`,
     noindex: false,
   },
   '/home-interiors-hyderabad': {
     title: 'Home Interiors in Hyderabad | Full Home Interior Design',
-    description: 'Complete home interior design in Hyderabad by MM Interiors. We design and execute every room — kitchen, wardrobes, living, bedrooms, ceilings and more — as one coordinated home.',
+    description: 'Complete home interior design in Hyderabad by MM Interiors. We design and execute every room (kitchen, wardrobes, living, bedrooms, ceilings and more) as one coordinated home.',
     h1: 'Full Home Interior Design in Hyderabad',
     canonical: `${SITE_URL}/home-interiors-hyderabad`,
     noindex: false,
@@ -307,7 +307,7 @@ export const seoData = {
   },
   '/interior-design-cost-hyderabad': {
     title: 'Interior Design Cost in Hyderabad | MM Interiors',
-    description: 'Interior design cost in Hyderabad. Understand what affects your budget — BHK size, room scope, materials, hardware, civil work, timeline and more.',
+    description: 'Interior design cost in Hyderabad. Understand what affects your budget: BHK size, room scope, materials, hardware, civil work, timeline and more.',
     h1: 'Interior Design Cost in Hyderabad',
     canonical: `${SITE_URL}/interior-design-cost-hyderabad`,
     noindex: false,
@@ -335,7 +335,7 @@ export const seoData = {
   },
   '/interior-materials-hyderabad': {
     title: 'Home Interior Materials Guide | MM Interiors Hyderabad',
-    description: 'Interior materials guide by MM Interiors. Plywood, laminates, hardware, countertops, wall finishes — how to choose, durability and maintenance.',
+    description: 'Interior materials guide by MM Interiors. Plywood, laminates, hardware, countertops, wall finishes: how to choose, durability and maintenance.',
     h1: 'Interior Materials Guide',
     canonical: `${SITE_URL}/interior-materials-hyderabad`,
     noindex: false,
@@ -349,7 +349,7 @@ export const seoData = {
   },
   '/interior-design-projects': {
     title: 'Interior Design Projects in Hyderabad | MM Interiors',
-    description: 'View completed interior design projects by MM Interiors in Hyderabad. Real homes, real transformations — kitchens, living rooms, bedrooms and complete homes.',
+    description: 'View completed interior design projects by MM Interiors in Hyderabad. Real homes, real transformations: kitchens, living rooms, bedrooms and complete homes.',
     h1: 'Interior Design Projects in Hyderabad',
     canonical: `${SITE_URL}/interior-design-projects`,
     noindex: false,

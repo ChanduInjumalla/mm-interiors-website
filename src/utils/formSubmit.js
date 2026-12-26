@@ -39,8 +39,8 @@ export async function submitLeadForm(data, formName = 'Lead Form') {
   try {
     const web3Payload = {
       access_key: WEB3FORMS_KEY,
-      from_name: '🏠 MM Interiors Website',
-      subject: `🔔 New ${formName} Enquiry — ${data.name || 'Visitor'} | ${data.service || 'Interior Design'}`,
+      from_name: 'MM Interiors Website',
+      subject: `New ${formName} enquiry: ${data.name || 'Visitor'} | ${data.service || 'Interior Design'}`,
       replyto: data.email || undefined,
       'Client Name': data.name || '—',
       'Phone Number': data.phone || '—',
