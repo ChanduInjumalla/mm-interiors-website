@@ -1,15 +1,10 @@
-.guarantee {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 1rem var(--space-3xl);
-  padding: clamp(1.75rem, 1rem + 2.4vw, 3rem) 0;
-  border-top: 1px solid var(--color-border);
-}
-.guarantee h3 { max-width: 14em; font-size: clamp(1.375rem, 1rem + 1.2vw, 1.875rem); line-height: 1.18; letter-spacing: -0.02em; }
-.guarantee__badge { margin-top: 0.5rem; color: var(--color-accent); font-weight: var(--fw-medium); }
+.guarantees { display: grid; gap: var(--gutter); }
+.guarantee { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(1.5rem, 5vw, 5rem); padding: var(--tile-pad); border-radius: var(--radius-tile); background: var(--color-bg-alt); }
+.guarantee h3 { font-size: clamp(1.375rem, 1rem + 1.2vw, 1.875rem); line-height: 1.15; letter-spacing: -0.025em; }
+.guarantee__badge { display: inline-block; margin-top: 0.875rem; padding: 0.25rem 0.75rem; border-radius: 9px; background: var(--color-sun); font-size: var(--fs-small); font-weight: var(--fw-semibold); }
 .guarantee__desc { color: var(--color-text-light); }
-.guarantee ul { display: grid; gap: 0.625rem; margin-top: 1.25rem; }
-.guarantee li { display: flex; gap: 0.625rem; }
+.guarantee ul { display: grid; gap: 0.625rem; margin-top: 1.125rem; }
+.guarantee li { display: flex; gap: 0.625rem; font-weight: var(--fw-medium); }
 .guarantee li svg { flex-shrink: 0; margin-top: 0.2rem; color: var(--color-accent); }
 
 @media (max-width: 768px) {
