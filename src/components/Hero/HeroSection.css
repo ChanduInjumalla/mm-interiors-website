@@ -1,30 +1,36 @@
-/* Three rooms of a plan: message, photograph, enquiry form */
+/* Phones: message, photograph and button stacked as tiles.
+   Wider screens: the message sits on one full photograph, form alongside. */
 .hero { padding-block: clamp(0.5rem, 1.2vw, 1rem) var(--gutter); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 22rem; gap: var(--gutter); min-height: min(calc(100svh - var(--header-height) - 2rem), 720px); }
-.hero__text { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.5rem, 2.6vw, 2.75rem); border-radius: var(--radius-tile); background: var(--color-bg-dark); color: #fff; }
-.hero__title { color: #fff; font-size: clamp(2.5rem, 1.1rem + 2.7vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; }
-.hero__description { margin-top: 1.125rem; color: #CFE0E7; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.75rem; }
+.hero__grid { display: grid; gap: var(--gutter); }
+.hero__text { display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--radius-tile); color: #fff; }
+.hero__title { color: #fff; line-height: 1.04; letter-spacing: -0.035em; }
+.hero__description { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+.hero__actions { display: flex; flex-wrap: wrap; }
 .hero__text :focus-visible { outline-color: #fff; }
-.hero__photo { position: relative; overflow: hidden; min-height: 18rem; border-radius: var(--radius-tile); background: var(--color-border-light); }
+.hero__photo { position: relative; overflow: hidden; border-radius: var(--radius-tile); background: var(--color-border-light); }
 .hero__image, .hero__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__placeholder { display: grid; place-items: center; }
 
-/* Form closed: the button becomes a row under the other two rooms */
-@media (min-width: 1241px) {
-  .hero__grid:has(> .hero-card-trigger) { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr) auto; }
-  .hero__grid > .hero-card-trigger { grid-column: 1 / -1; }
+@media (min-width: 769px) {
+  .hero__grid { grid-template-rows: minmax(30rem, 1fr) auto; }
+  .hero__text, .hero__photo { grid-area: 1 / 1; }
+  .hero__text { z-index: 1; padding: clamp(2rem, 3.6vw, 3.5rem); }
+  .hero__title { max-width: 11em; font-size: clamp(2.75rem, 1.4rem + 2.9vw, 4.25rem); }
+  .hero__description { margin-top: 1rem; }
+  .hero__actions { gap: 0.625rem; margin-top: 1.75rem; }
+  /* Shade behind the message only, so the room stays bright */
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(95% 100% at 0% 100%, rgba(22, 15, 10, 0.8), rgba(22, 15, 10, 0.55) 50%, rgba(22, 15, 10, 0) 100%), linear-gradient(to top, rgba(22, 15, 10, 0.4), rgba(22, 15, 10, 0) 60%); }
 }
-@media (max-width: 1240px) and (min-width: 769px) {
-  .hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
-  .hero__text { min-height: 26rem; }
+@media (min-width: 1241px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: minmax(0, 1fr); min-height: min(calc(100svh - var(--header-height) - 2rem), 720px); }
+  /* Form closed: its button becomes a row under the photo */
+  .hero__grid:has(> .hero-card-trigger) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
 }
 @media (max-width: 768px) {
-  .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero__text { padding: 1.5rem 1.25rem 1.25rem; }
+  .hero__text { padding: 1.5rem 1.25rem 1.25rem; background: var(--color-bg-dark); }
   .hero__title { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 3.25rem); }
-  .hero__description { margin-top: 0.75rem; }
+  .hero__description { margin-top: 0.75rem; color: #CFE0E7; }
   .hero__actions { gap: 0.5rem; margin-top: 1.375rem; }
   .hero__actions .btn { flex: 1 1 9rem; min-height: 50px; padding-inline: 0.75rem; font-size: var(--fs-small); }
-  .hero__photo { aspect-ratio: 4 / 3; min-height: 0; }
+  .hero__photo { aspect-ratio: 4 / 3; }
 }

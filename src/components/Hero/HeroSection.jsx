@@ -3,7 +3,7 @@ import HeroConsultationCard from './HeroConsultationCard';
 import './HeroSection.css';
 
 /**
- * HeroSection: headline, photograph and consultation form in three tiles.
+ * HeroSection: headline over a full photograph, consultation form alongside.
  * On phones the form opens as a sheet from its own button.
  */
 export default function HeroSection({ 
