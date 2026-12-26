@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { trackFormSubmission, trackCTAClick } from '../../utils/analytics';
 import { submitLeadForm } from '../../utils/formSubmit';
+import { CheckIcon, CloseIcon } from '../Icons/Icons';
 import './HeroConsultationCard.css';
 
 export default function HeroConsultationCard() {
@@ -112,13 +113,6 @@ export default function HeroConsultationCard() {
           aria-label="Open free consultation enquiry form"
           title="Book Free Consultation"
         >
-          <span className="hero-card-trigger__icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              <line x1="9" y1="10" x2="15" y2="10" />
-              <line x1="12" y1="7" x2="12" y2="13" />
-            </svg>
-          </span>
           <span className="hero-card-trigger__label">Get Free Quote</span>
         </button>
       )}
@@ -141,21 +135,13 @@ export default function HeroConsultationCard() {
                 onClick={handleClose}
                 aria-label="Close consultation form"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <CloseIcon size={20} />
               </button>
 
               {isSubmitted ? (
                 /* Success State */
                 <div className="hero-card__success">
-                  <div className="hero-card__success-icon">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8976A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                      <polyline points="22 4 12 14.01 9 11.01" />
-                    </svg>
-                  </div>
+                  <div className="hero-card__success-icon"><CheckIcon size={26} /></div>
                   <h3 className="hero-card__success-title">Thank you!</h3>
                   <p className="hero-card__success-text">
                     We've received your enquiry. Our design team will get in touch with you shortly.
@@ -172,7 +158,6 @@ export default function HeroConsultationCard() {
                 /* Consultation Form */
                 <form className="hero-card__form" onSubmit={handleSubmit} noValidate>
                   <div className="hero-card__header">
-                    <span className="hero-card__badge">Free Consultation</span>
                     <h3 id="hero-card-heading" className="hero-card__title">
                       Let's Design Your Dream Home
                     </h3>
@@ -184,49 +169,49 @@ export default function HeroConsultationCard() {
                   <div className="hero-card__fields">
                     {/* Field 1: Name */}
                     <div className="hero-card__field">
-                      <label htmlFor="hero-name" className="hero-card__label">
+                      <label htmlFor="hero-name" className="form-label">
                         Name <span className="hero-card__req">*</span>
                       </label>
                       <input
                         id="hero-name"
                         name="name"
                         type="text"
-                        className={`hero-card__input ${errors.name ? 'is-error' : ''}`}
+                        className={`form-input ${errors.name ? 'is-error' : ''}`}
                         placeholder="Your Name"
                         value={formData.name}
                         onChange={handleChange}
                         required
                       />
-                      {errors.name && <span className="hero-card__error">{errors.name}</span>}
+                      {errors.name && <span className="form-error">{errors.name}</span>}
                     </div>
 
                     {/* Field 2: Phone */}
                     <div className="hero-card__field">
-                      <label htmlFor="hero-phone" className="hero-card__label">
+                      <label htmlFor="hero-phone" className="form-label">
                         Phone Number <span className="hero-card__req">*</span>
                       </label>
                       <input
                         id="hero-phone"
                         name="phone"
                         type="tel"
-                        className={`hero-card__input ${errors.phone ? 'is-error' : ''}`}
+                        className={`form-input ${errors.phone ? 'is-error' : ''}`}
                         placeholder="Your Phone Number"
                         value={formData.phone}
                         onChange={handleChange}
                         required
                       />
-                      {errors.phone && <span className="hero-card__error">{errors.phone}</span>}
+                      {errors.phone && <span className="form-error">{errors.phone}</span>}
                     </div>
 
                     {/* Field 3: Looking for (Service) */}
                     <div className="hero-card__field">
-                      <label htmlFor="hero-service" className="hero-card__label">
+                      <label htmlFor="hero-service" className="form-label">
                         What are you looking for?
                       </label>
                       <select
                         id="hero-service"
                         name="service"
-                        className="hero-card__select"
+                        className="form-select"
                         value={formData.service}
                         onChange={handleChange}
                       >
@@ -245,13 +230,13 @@ export default function HeroConsultationCard() {
 
                     {/* Field 4: Property Type */}
                     <div className="hero-card__field">
-                      <label htmlFor="hero-property" className="hero-card__label">
+                      <label htmlFor="hero-property" className="form-label">
                         Property Type
                       </label>
                       <select
                         id="hero-property"
                         name="propertyType"
-                        className="hero-card__select"
+                        className="form-select"
                         value={formData.propertyType}
                         onChange={handleChange}
                       >
@@ -265,14 +250,14 @@ export default function HeroConsultationCard() {
 
                     {/* Field 5: Requirement (Optional) */}
                     <div className="hero-card__field">
-                      <label htmlFor="hero-message" className="hero-card__label">
+                      <label htmlFor="hero-message" className="form-label">
                         Message / Requirement <span className="hero-card__opt">(Optional)</span>
                       </label>
                       <input
                         id="hero-message"
                         name="message"
                         type="text"
-                        className="hero-card__input"
+                        className="form-input"
                         placeholder="Tell us briefly about your requirement"
                         value={formData.message}
                         onChange={handleChange}
@@ -283,7 +268,7 @@ export default function HeroConsultationCard() {
                   {/* Submit CTA */}
                   <button
                     type="submit"
-                    className="btn btn--primary hero-card__submit"
+                    className="btn btn--primary btn--full hero-card__submit"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? 'Submitting...' : 'Get Free Consultation'}
