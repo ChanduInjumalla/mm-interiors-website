@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import SectionHead from '../../components/SectionHead/SectionHead';
 import CTASection from '../../components/CTA/CTASection';
 import FAQSection from '../../components/FAQ/FAQSection';
 import RelatedPages from '../../components/RelatedPages/RelatedPages';
@@ -29,61 +31,44 @@ export default function BalconyPage() {
       </div>
 
       {/* Intro */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4xl)', alignItems: 'start' }}>
-            <div>
-              <span className="overline">Balcony</span>
-              <h2>Make Your Balcony a Usable Space</h2>
-              <div className="divider"></div>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>Most apartment balconies end up as storage for unused items. With the right design, a balcony becomes a reading corner, morning coffee spot or small garden.</p>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>We design balcony spaces with weather-appropriate materials, compact seating, planter systems and privacy solutions that make the space genuinely usable.</p>
-            </div>
-            <div>
-              <img 
-                src="/images/bhk/apartment.jpg" 
-                alt="Balcony design by MM Interiors Hyderabad" 
-                loading="lazy"
-                style={{ aspectRatio: '4/5', borderRadius: 'var(--radius-lg)', objectFit: 'cover', width: '100%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Make Your Balcony a Usable Space"
+        image="/images/bhk/apartment.jpg"
+        imageAlt="Balcony design by MM Interiors Hyderabad"
+        wideImage
+      >
+        <p>Most apartment balconies end up as storage for unused items. With the right design, a balcony becomes a reading corner, morning coffee spot or small garden.</p>
+        <p>We design balcony spaces with weather-appropriate materials, compact seating, planter systems and privacy solutions that make the space genuinely usable.</p>
+      </PageIntro>
 
       {/* What We Offer */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">What We Offer</span>
-            <h2>Balcony Design Options</h2>
-            <div className="divider divider--center"></div>
-          </div>
-          <div className="grid grid--3">
-            
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Compact Seating</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Weather-resistant seating solutions for small balcony spaces.</p>
+          <SectionHead title="Balcony Design Options" />
+          <div className="features">
+            <div className="feature">
+              <h3>Compact Seating</h3>
+              <p>Weather-resistant seating solutions for small balcony spaces.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Planter Systems</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Wall-mounted, railing or floor planters for a green balcony.</p>
+            <div className="feature">
+              <h3>Planter Systems</h3>
+              <p>Wall-mounted, railing or floor planters for a green balcony.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Privacy Screens</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Bamboo, metal or fabric screens for visual privacy from neighbors.</p>
+            <div className="feature">
+              <h3>Privacy Screens</h3>
+              <p>Bamboo, metal or fabric screens for visual privacy from neighbors.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Flooring</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Outdoor tiles, wooden deck tiles or artificial grass options.</p>
+            <div className="feature">
+              <h3>Flooring</h3>
+              <p>Outdoor tiles, wooden deck tiles or artificial grass options.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Lighting</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>String lights, wall-mounted or solar options for evening ambience.</p>
+            <div className="feature">
+              <h3>Lighting</h3>
+              <p>String lights, wall-mounted or solar options for evening ambience.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Storage</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Compact cabinets or bench storage for utility items.</p>
+            <div className="feature">
+              <h3>Storage</h3>
+              <p>Compact cabinets or bench storage for utility items.</p>
             </div>
           </div>
         </div>
@@ -99,7 +84,6 @@ export default function BalconyPage() {
         title="Ready for Your Balcony Project?"
         description="Discuss your balcony design requirements with our team."
         ctaText="Plan My Balcony"
-        variant="dark"
       />
     </>
   );

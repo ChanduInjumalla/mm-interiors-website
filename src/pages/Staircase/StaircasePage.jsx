@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import SectionHead from '../../components/SectionHead/SectionHead';
 import CTASection from '../../components/CTA/CTASection';
 import FAQSection from '../../components/FAQ/FAQSection';
 import RelatedPages from '../../components/RelatedPages/RelatedPages';
@@ -29,61 +31,44 @@ export default function StaircasePage() {
       </div>
 
       {/* Intro */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4xl)', alignItems: 'start' }}>
-            <div>
-              <span className="overline">Staircase</span>
-              <h2>Staircases as Design Features</h2>
-              <div className="divider"></div>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>In villas and duplexes, the staircase is a major visual element. The wall alongside it, the railing material, the lighting under and above — all contribute to your home character.</p>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>We design staircase areas with wall treatments, under-stair storage, railing upgrades and lighting that turn a functional element into a design feature.</p>
-            </div>
-            <div>
-              <img 
-                src="/images/bhk/duplex.jpg" 
-                alt="Staircase design by MM Interiors Hyderabad" 
-                loading="lazy"
-                style={{ aspectRatio: '4/5', borderRadius: 'var(--radius-lg)', objectFit: 'cover', width: '100%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Staircases as Design Features"
+        image="/images/bhk/duplex.jpg"
+        imageAlt="Staircase design by MM Interiors Hyderabad"
+        wideImage
+      >
+        <p>In villas and duplexes, the staircase is a major visual element. The wall alongside it, the railing material, the lighting under and above all contribute to your home character.</p>
+        <p>We design staircase areas with wall treatments, under-stair storage, railing upgrades and lighting that turn a functional element into a design feature.</p>
+      </PageIntro>
 
       {/* What We Offer */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">What We Offer</span>
-            <h2>Staircase Design Elements</h2>
-            <div className="divider divider--center"></div>
-          </div>
-          <div className="grid grid--3">
-            
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Wall Treatment</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Gallery walls, panelling, textured paint or wallpaper alongside the staircase.</p>
+          <SectionHead title="Staircase Design Elements" />
+          <div className="features">
+            <div className="feature">
+              <h3>Wall Treatment</h3>
+              <p>Gallery walls, panelling, textured paint or wallpaper alongside the staircase.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Railing Design</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Glass, metal, wooden or combination railings for safety and style.</p>
+            <div className="feature">
+              <h3>Railing Design</h3>
+              <p>Glass, metal, wooden or combination railings for safety and style.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Under-Stair Storage</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Cabinets, bookshelves or display units utilizing under-stair space.</p>
+            <div className="feature">
+              <h3>Under-Stair Storage</h3>
+              <p>Cabinets, bookshelves or display units utilizing under-stair space.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Lighting</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Step lights, wall sconces, pendant lights or concealed lighting along the staircase.</p>
+            <div className="feature">
+              <h3>Lighting</h3>
+              <p>Step lights, wall sconces, pendant lights or concealed lighting along the staircase.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Flooring</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Staircase tread material and nosing coordination with home flooring.</p>
+            <div className="feature">
+              <h3>Flooring</h3>
+              <p>Staircase tread material and nosing coordination with home flooring.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Landing Design</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Landing areas designed as transition zones between floors.</p>
+            <div className="feature">
+              <h3>Landing Design</h3>
+              <p>Landing areas designed as transition zones between floors.</p>
             </div>
           </div>
         </div>
@@ -99,7 +84,6 @@ export default function StaircasePage() {
         title="Ready for Your Staircase Project?"
         description="Discuss your staircase design requirements with our team."
         ctaText="Discuss Staircase Design"
-        variant="dark"
       />
     </>
   );
