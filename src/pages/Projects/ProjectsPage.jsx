@@ -202,10 +202,12 @@ export default function ProjectsPage() {
                     loading="lazy"
                   />
                 </div>
+                <div className="project-card__body">
                 <h3 className="card__title">{proj.title}</h3>
                 <p className="project-card__meta">{proj.categoryLabel}, {proj.location}</p>
                 <p className="card__text">{proj.desc}</p>
                 <p className="project-card__note">{proj.badge}</p>
+                </div>
               </Link>
             ))}
           </div>
