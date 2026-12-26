@@ -44,8 +44,8 @@
   /* The right edge stays free for the WhatsApp logo */
   .hero__actions { flex-direction: column; align-items: flex-start; gap: 0.25rem; margin-top: 1.25rem; --cta-inset: clamp(0.5rem, 50vw - 9.5rem, 4.5rem); }
   .hero__actions .btn--white { min-height: 52px; padding-inline: var(--cta-inset); }
-  /* The words start under the words of the button above */
-  .hero__actions .btn--ghost { gap: 0.5rem; min-height: 46px; padding: 0 0 0 var(--cta-inset); border-color: transparent; background: none; color: #fff; }
+  /* On the left line of the button, a hair in to allow for its round corner */
+  .hero__actions .btn--ghost { gap: 0.5rem; min-height: 46px; padding: 0 0 0 3px; border-color: transparent; background: none; color: #fff; }
   .hero__cta-arrow { display: grid; }
 
   .hero__rail { grid-area: 1 / 1; z-index: 2; display: grid; gap: 0.5rem; align-self: start; justify-self: end; padding: 0.875rem; }
