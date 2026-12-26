@@ -4,5 +4,11 @@
       "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/reels-refresh",
+      "schedule": "30 3 * * 1"
+    }
   ]
 }
