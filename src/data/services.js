@@ -276,7 +276,7 @@ export const bhkTypes = [
     shortName: '2BHK',
     url: '/2bhk-interior-design-hyderabad',
     image: '/images/bhk/2bhk.jpg',
-    description: 'Complete interior design for 2BHK homes — living, kitchen, bedrooms, wardrobes, TV unit, ceiling and lighting.',
+    description: 'Complete interior design for 2BHK homes: living, kitchen, bedrooms, wardrobes, TV unit, ceiling and lighting.',
   },
   {
     id: '3bhk',
@@ -284,7 +284,7 @@ export const bhkTypes = [
     shortName: '3BHK',
     url: '/3bhk-interior-design-hyderabad',
     image: '/images/bhk/3bhk.jpg',
-    description: 'Full 3BHK interior design — living, dining, kitchen, three bedrooms, wardrobes, pooja, TV unit and ceiling.',
+    description: 'Full 3BHK interior design: living, dining, kitchen, three bedrooms, wardrobes, pooja, TV unit and ceiling.',
   },
   {
     id: '4bhk-villa',
@@ -292,7 +292,7 @@ export const bhkTypes = [
     shortName: '4BHK / Villa',
     url: '/4bhk-villa-interiors-hyderabad',
     image: '/images/bhk/4bhk-villa.jpg',
-    description: 'Large-home interior design — multiple bedrooms, dining, pooja, stairs and custom furniture.',
+    description: 'Large-home interior design: multiple bedrooms, dining, pooja, stairs and custom furniture.',
   },
   {
     id: 'apartment',
@@ -308,7 +308,7 @@ export const bhkTypes = [
     shortName: 'Villa',
     url: '/villa-interiors-hyderabad',
     image: '/images/bhk/villa.jpg',
-    description: 'Villa interior design — large spaces, staircases, double-height areas and custom furniture.',
+    description: 'Villa interior design: large spaces, staircases, double-height areas and custom furniture.',
   },
   {
     id: 'duplex',
@@ -316,7 +316,7 @@ export const bhkTypes = [
     shortName: 'Duplex',
     url: '/duplex-interiors-hyderabad',
     image: '/images/bhk/duplex.jpg',
-    description: 'Duplex interior design — vertical circulation, staircase, double-height spaces and room zoning.',
+    description: 'Duplex interior design: vertical circulation, staircase, double-height spaces and room zoning.',
   },
 ];
 
