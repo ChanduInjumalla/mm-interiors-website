@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
+import { ArrowIcon } from '../Icons/Icons';
 
 /**
  * ServiceCard: photo, name and one-line description, linked as a whole.
  * Used for services, home types, styles and related pages.
- * `wide` crops landscape photographs at 3:2 instead of the default 4:5.
+ * `wide` uses a lower crop for landscape photographs.
  */
 export default function ServiceCard({ service, wide = false, alt }) {
   return (
@@ -20,8 +21,11 @@ export default function ServiceCard({ service, wide = false, alt }) {
           <div className="card__image placeholder-image">{service.name}</div>
         )}
       </div>
-      <h3 className="card__title">{service.name}</h3>
-      {service.description && <p className="card__text">{service.description}</p>}
+      <div className="card__body">
+        <h3 className="card__title">{service.name}</h3>
+        <span className="card__arrow" aria-hidden="true"><ArrowIcon size={17} /></span>
+        {service.description && <p className="card__text">{service.description}</p>}
+      </div>
     </Link>
   );
 }
