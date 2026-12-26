@@ -81,7 +81,7 @@ export default function ContactForm({
 
   return (
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      {errors.form && <div className="form-error" style={{ marginBottom: '1rem' }}>{errors.form}</div>}
+      {errors.form && <div className="form-error" role="alert">{errors.form}</div>}
       
       <div className="contact-form__row">
         <div className="form-group">
@@ -90,7 +90,7 @@ export default function ContactForm({
             type="text"
             id={`${formName}-name`}
             name="name"
-            className="form-input"
+            className={`form-input ${errors.name ? 'is-error' : ''}`}
             placeholder="Your name"
             value={formState.name}
             onChange={handleChange}
@@ -105,7 +105,7 @@ export default function ContactForm({
             type="tel"
             id={`${formName}-phone`}
             name="phone"
-            className="form-input"
+            className={`form-input ${errors.phone ? 'is-error' : ''}`}
             placeholder="Your phone number"
             value={formState.phone}
             onChange={handleChange}
@@ -121,7 +121,7 @@ export default function ContactForm({
           type="email"
           id={`${formName}-email`}
           name="email"
-          className="form-input"
+          className={`form-input ${errors.email ? 'is-error' : ''}`}
           placeholder="Your email address"
           value={formState.email}
           onChange={handleChange}
@@ -198,7 +198,7 @@ export default function ContactForm({
           id={`${formName}-message`}
           name="message"
           className="form-textarea"
-          placeholder="Tell us about your project — location, timeline, specific requirements..."
+          placeholder="Location, timeline and any specific requirements"
           value={formState.message}
           onChange={handleChange}
           rows={4}
