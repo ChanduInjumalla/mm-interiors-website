@@ -37,14 +37,14 @@ const PACKAGES = [
 ];
 
 const ROOM_ADDONS = [
-  { id: 'kitchen', label: 'Modular Kitchen (Countertop + Cabinets + Baskets)', defaultSelected: true, weight: 1.0, icon: '🍳', shortName: 'Kitchen' },
-  { id: 'masterBed', label: 'Master Bedroom Wardrobe + Lofts + Vanity', defaultSelected: true, weight: 1.0, icon: '🛏️', shortName: 'Master Bed' },
-  { id: 'secondBed', label: 'Second Bedroom Wardrobe & Storage', defaultSelected: true, weight: 0.9, icon: '🛌', shortName: '2nd Bedroom' },
-  { id: 'livingTV', label: 'Living Room TV Unit & Feature Wall', defaultSelected: true, weight: 0.8, icon: '📺', shortName: 'Living Room' },
-  { id: 'falseCeiling', label: 'False Ceiling with LED & Ambient Lighting', defaultSelected: true, weight: 0.85, icon: '💡', shortName: 'Ceiling' },
-  { id: 'pooja', label: 'Designer Pooja Unit / CNC Cutout', defaultSelected: false, weight: 0.4, icon: '🪔', shortName: 'Pooja' },
-  { id: 'wallPanelling', label: 'Fluted Wall Panelling & Wallpaper', defaultSelected: false, weight: 0.5, icon: '🧱', shortName: 'Walls' },
-  { id: 'foyerShoe', label: 'Foyer Shoe Rack & Entryway Partition', defaultSelected: false, weight: 0.35, icon: '🚪', shortName: 'Foyer' },
+  { id: 'kitchen', label: 'Modular Kitchen (Countertop + Cabinets + Baskets)', defaultSelected: true, weight: 1.0, shortName: 'Kitchen' },
+  { id: 'masterBed', label: 'Master Bedroom Wardrobe + Lofts + Vanity', defaultSelected: true, weight: 1.0, shortName: 'Master Bed' },
+  { id: 'secondBed', label: 'Second Bedroom Wardrobe & Storage', defaultSelected: true, weight: 0.9, shortName: '2nd Bedroom' },
+  { id: 'livingTV', label: 'Living Room TV Unit & Feature Wall', defaultSelected: true, weight: 0.8, shortName: 'Living Room' },
+  { id: 'falseCeiling', label: 'False Ceiling with LED & Ambient Lighting', defaultSelected: true, weight: 0.85, shortName: 'Ceiling' },
+  { id: 'pooja', label: 'Designer Pooja Unit / CNC Cutout', defaultSelected: false, weight: 0.4, shortName: 'Pooja' },
+  { id: 'wallPanelling', label: 'Fluted Wall Panelling & Wallpaper', defaultSelected: false, weight: 0.5, shortName: 'Walls' },
+  { id: 'foyerShoe', label: 'Foyer Shoe Rack & Entryway Partition', defaultSelected: false, weight: 0.35, shortName: 'Foyer' },
 ];
 
 export default function CostCalculator() {
@@ -96,27 +96,17 @@ export default function CostCalculator() {
 
   return (
     <div className="cost-calc">
-      <div className="cost-calc__header">
-        <span className="overline">Instant Estimation</span>
-        <h3 className="cost-calc__title">Calculate Your Home Interior Cost in 30 Seconds</h3>
-        <p className="cost-calc__subtitle">
-          Select your home size and preferences to get a transparent price range based on current Hyderabad rates.
-        </p>
-      </div>
-
       <div className="cost-calc__body">
         {/* Step 1: BHK Selection */}
         <div className="cost-calc__step">
-          <div className="cost-calc__step-header">
-            <span className="cost-calc__step-num">1</span>
-            <h4>Select Home Configuration</h4>
-          </div>
+          <h2 className="cost-calc__step-title">1. Select Home Configuration</h2>
           <div className="cost-calc__bhk-grid">
             {BHK_OPTIONS.map(bhk => (
               <button
                 key={bhk.id}
                 type="button"
                 className={`cost-calc__bhk-btn ${selectedBhk === bhk.id ? 'is-active' : ''}`}
+                aria-pressed={selectedBhk === bhk.id}
                 onClick={() => setSelectedBhk(bhk.id)}
               >
                 <span className="cost-calc__bhk-name">{bhk.name}</span>
@@ -128,16 +118,14 @@ export default function CostCalculator() {
 
         {/* Step 2: Quality & Package Selection */}
         <div className="cost-calc__step">
-          <div className="cost-calc__step-header">
-            <span className="cost-calc__step-num">2</span>
-            <h4>Select Material & Quality Level</h4>
-          </div>
+          <h2 className="cost-calc__step-title">2. Select Material & Quality Level</h2>
           <div className="cost-calc__pkg-grid">
             {PACKAGES.map(pkg => (
               <button
                 key={pkg.id}
                 type="button"
                 className={`cost-calc__pkg-btn ${selectedPackage === pkg.id ? 'is-active' : ''}`}
+                aria-pressed={selectedPackage === pkg.id}
                 onClick={() => setSelectedPackage(pkg.id)}
               >
                 <div className="cost-calc__pkg-top">
@@ -152,10 +140,7 @@ export default function CostCalculator() {
 
         {/* Step 3: Scope & Inclusions */}
         <div className="cost-calc__step">
-          <div className="cost-calc__step-header">
-            <span className="cost-calc__step-num">3</span>
-            <h4>Select What You Need</h4>
-          </div>
+          <h2 className="cost-calc__step-title">3. Select What You Need</h2>
           <div className="cost-calc__rooms-grid">
             {ROOM_ADDONS.map(room => {
               const checked = selectedRooms.includes(room.id);
@@ -167,7 +152,6 @@ export default function CostCalculator() {
                     onChange={() => toggleRoom(room.id)}
                     className="cost-calc__checkbox"
                   />
-                  <span className="cost-calc__room-icon">{room.icon}</span>
                   <span className="cost-calc__room-label">{room.label}</span>
                 </label>
               );
@@ -178,10 +162,10 @@ export default function CostCalculator() {
 
       {/* Result Card */}
       <div className="cost-calc__result">
-        <div className="cost-calc__result-left">
+        <div>
           <span className="cost-calc__result-overline">Estimated Budget Range for {estimate.bhkName}</span>
           <div className="cost-calc__result-price">
-            <span className="cost-calc__price-range">{estimate.minStr} — {estimate.maxStr}*</span>
+            <span className="cost-calc__price-range">{estimate.minStr} to {estimate.maxStr}*</span>
           </div>
           <p className="cost-calc__result-note">
             *Includes design, 3D visualization, materials, hardware, manufacturing, site execution and handover.
@@ -193,7 +177,7 @@ export default function CostCalculator() {
             {(() => {
               const activeRooms = ROOM_ADDONS.filter(r => selectedRooms.includes(r.id));
               const totalWeight = activeRooms.reduce((s, r) => s + r.weight, 0);
-              const avgCost = (estimate.min + estimate.max) / 2;
+              const avgCost = (estimate.minRaw + estimate.maxRaw) / 2;
               return activeRooms.map(room => {
                 const pct = Math.round((room.weight / totalWeight) * 100);
                 const roomCost = Math.round((room.weight / totalWeight) * avgCost);
@@ -203,7 +187,6 @@ export default function CostCalculator() {
                 return (
                   <div key={room.id} className="cost-calc__bar-row">
                     <div className="cost-calc__bar-label">
-                      <span className="cost-calc__bar-icon">{room.icon}</span>
                       <span>{room.shortName}</span>
                     </div>
                     <div className="cost-calc__bar-track">
@@ -222,14 +205,14 @@ export default function CostCalculator() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--primary cost-calc__cta-btn"
+            className="btn btn--white btn--full"
             onClick={trackWhatsAppClick}
           >
-            💬 Get Detailed Estimate on WhatsApp
+            Get Detailed Estimate on WhatsApp
           </a>
           <Link
             to="/get-free-quote"
-            className="btn btn--secondary cost-calc__cta-btn"
+            className="btn btn--ghost btn--full"
             onClick={() => trackCTAClick('Calculator Book Consultation')}
           >
             Book Free Site Visit

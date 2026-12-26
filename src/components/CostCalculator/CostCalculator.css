@@ -1,399 +1,49 @@
-/* ============================================
-   INTERACTIVE COST CALCULATOR COMPONENT
-   ============================================ */
+.cost-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+.cost-calc__step + .cost-calc__step { margin-top: 2.5rem; }
+.cost-calc__step-title { margin-bottom: 1rem; font-size: 1.25rem; letter-spacing: -0.015em; }
 
-.cost-calc {
-  background: var(--color-bg-card, #fff);
-  border: 1px solid var(--color-border-light, rgba(0, 0, 0, 0.08));
-  border-radius: var(--radius-xl, 16px);
-  padding: 2.5rem;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
-  margin-top: 2rem;
-}
-
-.cost-calc__header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 2.5rem;
-}
-
-.cost-calc__title {
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-  font-weight: 700;
-  color: var(--color-text, #1F1F1D);
-  margin: 0.5rem 0 0.75rem;
-}
-
-.cost-calc__subtitle {
-  font-size: var(--fs-small, 0.875rem);
-  color: var(--color-text-light, #666);
-  margin: 0;
-  line-height: 1.6;
-}
-
-.cost-calc__body {
+.cost-calc__bhk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.625rem; }
+.cost-calc__pkg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; }
+.cost-calc__bhk-btn, .cost-calc__pkg-btn {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
-}
-
-.cost-calc__step {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cost-calc__step-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.cost-calc__step-num {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: var(--color-gold, #B8976A);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.8125rem;
-  border-radius: 50%;
-}
-
-.cost-calc__step-header h4 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--color-text, #1F1F1D);
-  margin: 0;
-}
-
-/* Step 1: BHK Grid */
-.cost-calc__bhk-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.85rem;
-}
-
-.cost-calc__bhk-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 0.75rem;
-  background: var(--color-bg-alt, #F9F8F5);
-  border: 1.5px solid var(--color-border-light, rgba(0, 0, 0, 0.08));
-  border-radius: var(--radius-md, 8px);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-}
-
-.cost-calc__bhk-btn:hover {
-  border-color: var(--color-gold, #B8976A);
-  background: #fff;
-}
-
-.cost-calc__bhk-btn.is-active {
-  background: #1F1F1D;
-  border-color: var(--color-gold, #B8976A);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-}
-
-.cost-calc__bhk-name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-text, #1F1F1D);
-  margin-bottom: 0.25rem;
-  transition: color 0.2s;
-}
-
-.cost-calc__bhk-sub {
-  font-size: 0.72rem;
-  color: var(--color-text-light, #777);
-  transition: color 0.2s;
-}
-
-.cost-calc__bhk-btn.is-active .cost-calc__bhk-name {
-  color: #fff;
-}
-
-.cost-calc__bhk-btn.is-active .cost-calc__bhk-sub {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-/* Step 2: Packages */
-.cost-calc__pkg-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.cost-calc__pkg-btn {
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  background: var(--color-bg-alt, #F9F8F5);
-  border: 1.5px solid var(--color-border-light, rgba(0, 0, 0, 0.08));
-  border-radius: var(--radius-md, 8px);
-  cursor: pointer;
-  transition: all 0.2s ease;
+  align-items: stretch;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   text-align: left;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
+.cost-calc__bhk-btn:hover, .cost-calc__pkg-btn:hover { border-color: var(--color-text-muted); }
+.cost-calc__bhk-btn.is-active, .cost-calc__pkg-btn.is-active { border-color: var(--color-accent); background: var(--color-accent-light); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.cost-calc__bhk-name, .cost-calc__pkg-name { font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
+.cost-calc__bhk-sub { color: var(--color-text-light); font-size: var(--fs-xs); }
+.cost-calc__pkg-badge { display: block; color: var(--color-accent); font-size: var(--fs-xs); }
+.cost-calc__pkg-desc { margin-top: 0.625rem; color: var(--color-text-light); font-size: var(--fs-xs); line-height: 1.5; }
 
-.cost-calc__pkg-btn:hover {
-  border-color: var(--color-gold, #B8976A);
-  background: #fff;
+.cost-calc__rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+.cost-calc__room-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.8125rem 0; border-top: 1px solid var(--color-border-light); font-size: var(--fs-small); cursor: pointer; }
+.cost-calc__checkbox { flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--color-accent); }
+
+.cost-calc__result { position: sticky; top: calc(var(--header-height) + 1.5rem); padding: 1.75rem; background: var(--color-bg-dark); border-radius: var(--radius); color: #fff; }
+.cost-calc__result-overline { color: #C9DAE1; font-size: var(--fs-small); }
+.cost-calc__result-price { margin: 0.375rem 0 0.75rem; font-size: 1.625rem; font-weight: var(--fw-semibold); line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cost-calc__result-note { color: #C9DAE1; font-size: var(--fs-xs); line-height: 1.5; }
+.cost-calc__breakdown { margin: 1.5rem 0; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.cost-calc__breakdown-title { margin-bottom: 0.75rem; font-size: var(--fs-small); font-weight: var(--fw-medium); }
+.cost-calc__bar-row { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) 3.75rem; gap: 0.75rem; align-items: center; padding: 0.25rem 0; font-size: var(--fs-xs); }
+.cost-calc__bar-track { height: 6px; background: rgba(255, 255, 255, 0.16); }
+.cost-calc__bar-fill { height: 100%; background: #8FC1D4; transition: width var(--transition-base); }
+.cost-calc__bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+.cost-calc__result-actions { display: grid; gap: 0.625rem; }
+.cost-calc__result :focus-visible { outline-color: #fff; }
+
+@media (max-width: 1024px) {
+  .cost-calc { grid-template-columns: minmax(0, 1fr); }
+  .cost-calc__result { position: static; }
 }
-
-.cost-calc__pkg-btn.is-active {
-  background: #1F1F1D;
-  border-color: var(--color-gold, #B8976A);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.cost-calc__pkg-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-}
-
-.cost-calc__pkg-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text, #1F1F1D);
-}
-
-.cost-calc__pkg-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.2rem 0.5rem;
-  background: rgba(184, 151, 106, 0.2);
-  color: var(--color-gold, #B8976A);
-  border-radius: 4px;
-}
-
-.cost-calc__pkg-desc {
-  font-size: 0.775rem;
-  color: var(--color-text-light, #666);
-  line-height: 1.45;
-  margin: 0;
-}
-
-.cost-calc__pkg-btn.is-active .cost-calc__pkg-name {
-  color: #fff;
-}
-
-.cost-calc__pkg-btn.is-active .cost-calc__pkg-desc {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-/* Step 3: Room checkboxes */
-.cost-calc__rooms-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-}
-
-.cost-calc__room-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  background: var(--color-bg-alt, #F9F8F5);
-  border: 1px solid var(--color-border-light, rgba(0, 0, 0, 0.08));
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.cost-calc__room-item:hover {
-  background: #fff;
-  border-color: var(--color-gold, #B8976A);
-}
-
-.cost-calc__room-item.is-checked {
-  background: rgba(184, 151, 106, 0.08);
-  border-color: var(--color-gold, #B8976A);
-}
-
-.cost-calc__checkbox {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-gold, #B8976A);
-  cursor: pointer;
-}
-
-.cost-calc__room-label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text, #1F1F1D);
-}
-
-/* Result Box */
-.cost-calc__result {
-  margin-top: 2.5rem;
-  padding: 2rem 2.25rem;
-  background: linear-gradient(135deg, #1F1F1D 0%, #2A2A26 100%);
-  border: 1px solid rgba(184, 151, 106, 0.4);
-  border-radius: var(--radius-lg, 12px);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-}
-
-.cost-calc__result-left {
-  max-width: 550px;
-}
-
-.cost-calc__result-overline {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-gold, #B8976A);
-  display: block;
-  margin-bottom: 0.4rem;
-}
-
-.cost-calc__price-range {
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.cost-calc__result-note {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.65);
-  margin: 0.65rem 0 0;
-  line-height: 1.5;
-}
-
-.cost-calc__result-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 280px;
-}
-
-.cost-calc__cta-btn {
-  text-align: center;
-  justify-content: center;
-  padding: 0.8rem 1.4rem !important;
-  font-size: 0.875rem !important;
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .cost-calc__pkg-grid {
-    grid-template-columns: 1fr;
-  }
-  .cost-calc__result {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-  }
-  .cost-calc__result-left {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .cost-calc {
-    padding: 1.5rem;
-  }
-  .cost-calc__rooms-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Room Icon in checkbox */
-.cost-calc__room-icon {
-  font-size: 1.1rem;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-/* Room-wise Cost Breakdown */
-.cost-calc__breakdown {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.cost-calc__breakdown-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-accent, #B8976A);
-  margin-bottom: 0.75rem;
-}
-
-.cost-calc__bar-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-}
-
-.cost-calc__bar-label {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  width: 100px;
-  flex-shrink: 0;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-text, #1F1F1D);
-}
-
-.cost-calc__bar-icon {
-  font-size: 0.875rem;
-  line-height: 1;
-}
-
-.cost-calc__bar-track {
-  flex: 1;
-  height: 8px;
-  background: rgba(0, 0, 0, 0.06);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.cost-calc__bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #B8976A 0%, #D4B896 100%);
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  min-width: 4px;
-}
-
-.cost-calc__bar-value {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--color-text-light, #6B6B6B);
-  width: 48px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-@media (max-width: 480px) {
-  .cost-calc__bar-label {
-    width: 80px;
-    font-size: 0.6875rem;
-  }
-  .cost-calc__bar-value {
-    width: 40px;
-    font-size: 0.625rem;
-  }
+@media (max-width: 640px) {
+  .cost-calc__bhk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cost-calc__pkg-grid, .cost-calc__rooms-grid { grid-template-columns: minmax(0, 1fr); }
+  .cost-calc__result { margin-inline: calc(var(--container-padding) * -1); padding-inline: var(--container-padding); border-radius: 0; }
 }
