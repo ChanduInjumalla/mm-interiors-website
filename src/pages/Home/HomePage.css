@@ -1,10 +1,8 @@
 /* Trust points: the fourth row of the hero plan */
 .trust-bar__inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
 .trust-bar__item { padding: 1.25rem clamp(1rem, 1.8vw, 1.75rem); border-radius: var(--radius-tile); background: var(--color-bg-alt); }
-.trust-bar__item:first-child { background: var(--color-sun); }
 .trust-bar__value { font-size: 1.25rem; font-weight: var(--fw-bold); letter-spacing: -0.02em; line-height: 1.25; }
 .trust-bar__label { margin-top: 0.125rem; color: var(--color-text-light); font-size: var(--fs-small); line-height: 1.35; }
-.trust-bar__item:first-child .trust-bar__label { color: var(--color-text); }
 
 /* Photo tile beside a text tile */
 .home-feature, .home-cost { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--gutter); }

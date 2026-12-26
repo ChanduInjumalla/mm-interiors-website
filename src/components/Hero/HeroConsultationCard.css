@@ -16,8 +16,8 @@
 .hero-card__success-icon { color: var(--color-success); }
 .hero-card__success-text { color: var(--color-text-light); }
 
-.hero-card-trigger { display: grid; place-items: center; min-height: 56px; padding: 0.75rem 1.25rem; border-radius: var(--radius-tile); background: var(--color-sun); font-size: 1.0625rem; font-weight: var(--fw-bold); }
-.hero-card-trigger:hover { background: var(--color-sun-hover); }
+.hero-card-trigger { display: grid; place-items: center; min-height: 56px; padding: 0.75rem 1.25rem; border-radius: var(--radius-tile); background: var(--color-bg-alt); color: var(--color-text); font-size: 1.0625rem; font-weight: var(--fw-bold); }
+.hero-card-trigger:hover { background: var(--color-accent-light); }
 
 /* Tablets and small laptops: the form takes the full row under the photo */
 @media (max-width: 1240px) and (min-width: 769px) {
