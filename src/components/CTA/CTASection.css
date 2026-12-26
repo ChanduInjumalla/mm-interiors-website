@@ -1,13 +1,12 @@
-.cta-section { padding-block: var(--section-y); background: var(--color-bg-dark); color: #fff; }
-.cta-section__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 1.25rem var(--space-3xl);
-  align-items: start;
-}
-.cta-section__title { max-width: 13em; color: #fff; font-size: var(--fs-h1); }
-.cta-section__desc { max-width: 32rem; color: #C9DAE1; font-size: var(--fs-body-lg); }
-.cta-section :focus-visible { outline-color: #fff; }
+.cta-section { padding-block: 0 var(--section-y); }
+.section--alt + .cta-section { padding-top: var(--section-y); }
+.cta-section__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; padding: clamp(1.5rem, 4.4vw, 4.5rem); border-radius: var(--radius-tile); background: var(--color-sun); }
+.cta-section__title { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.03em; }
+.cta-section__desc { max-width: 34rem; font-size: var(--fs-body-lg); }
+.cta-section .btn--white { background: var(--color-bg-dark); color: #fff; }
+.cta-section .btn--white:hover { background: var(--color-text); }
+.cta-section .btn--ghost { border-color: var(--color-bg-dark); color: var(--color-bg-dark); }
+.cta-section .btn--ghost:hover { background: var(--color-bg-dark); color: #fff; }
 
 @media (max-width: 768px) {
   .cta-section__inner { grid-template-columns: minmax(0, 1fr); }

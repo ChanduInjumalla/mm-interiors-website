@@ -14,7 +14,7 @@ export default function CTASection({
 }) {
   return (
     <section className="cta-section">
-      <div className="container cta-section__inner">
+      <div className="container"><div className="cta-section__inner">
         <h2 className="cta-section__title">{title}</h2>
         <div>
           <p className="cta-section__desc">{description}</p>
@@ -27,7 +27,7 @@ export default function CTASection({
             </a>
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }
