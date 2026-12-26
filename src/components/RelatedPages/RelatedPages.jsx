@@ -1,50 +1,20 @@
-import { Link } from 'react-router-dom';
+import SectionHead from '../SectionHead/SectionHead';
+import ServiceCard from '../ServiceCard/ServiceCard';
 
 /**
- * RelatedPages — Contextual internal linking section
- * Per Blueprint: 3-6 contextual internal links per page.
- * Links must be relevant to the page, NOT a wall of every URL.
+ * RelatedPages: contextual internal links (3 to 6 per page).
  */
 export default function RelatedPages({ title = 'Explore Related Services', pages }) {
   if (!pages || pages.length === 0) return null;
+  const items = pages.slice(0, 6);
 
   return (
-    <section className="section section--alt">
+    <section className="section">
       <div className="container">
-        <div className="section-header section-header--center">
-          <h2>{title}</h2>
-          <div className="divider divider--center"></div>
-        </div>
-        <div className="grid grid--3">
-          {pages.slice(0, 6).map((page) => (
-            <Link
-              key={page.url}
-              to={page.url}
-              className="card"
-              style={{ textDecoration: 'none' }}
-            >
-              <div className="card__image-wrapper">
-                {page.image ? (
-                  <img
-                    src={page.image}
-                    alt={page.name}
-                    className="card__image"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="card__image placeholder-image" style={{ aspectRatio: '16/10' }}>
-                    {page.name}
-                  </div>
-                )}
-              </div>
-              <div className="card__body">
-                <h3 className="card__title">{page.name}</h3>
-                {page.description && (
-                  <p className="card__text">{page.description}</p>
-                )}
-                <span className="card__link">Learn More</span>
-              </div>
-            </Link>
+        <SectionHead title={title} />
+        <div className={`grid ${items.length % 4 === 0 ? 'grid--4' : 'grid--3'}`}>
+          {items.map((page) => (
+            <ServiceCard key={page.url} service={page} alt={page.name} />
           ))}
         </div>
       </div>
