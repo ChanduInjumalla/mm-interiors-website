@@ -1,0 +1,5 @@
+.quote-image { width: 100%; margin-top: 2.5rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); }
+
+@media (max-width: 900px) {
+  .quote-image { display: none; }
+}
