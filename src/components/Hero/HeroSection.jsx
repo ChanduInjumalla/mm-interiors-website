@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowIcon } from '../Icons/Icons';
 import HeroConsultationCard from './HeroConsultationCard';
 import './HeroSection.css';
 
@@ -41,7 +42,9 @@ export default function HeroSection({
           <div className="hero__actions">
             {ctaText && <Link to={ctaLink} className="btn btn--white btn--lg">{ctaText}</Link>}
             {secondaryCtaText && secondaryCtaLink && (
-              <Link to={secondaryCtaLink} className="btn btn--ghost btn--lg">{secondaryCtaText}</Link>
+              <Link to={secondaryCtaLink} className="btn btn--ghost btn--lg">
+                {secondaryCtaText}<span className="hero__cta-arrow"><ArrowIcon size={18} /></span>
+              </Link>
             )}
           </div>
         </div>
