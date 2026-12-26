@@ -30,7 +30,7 @@
 .floating-wa__bubble-msg { margin: 0.75rem 0 1rem; color: var(--color-text-light); font-size: var(--fs-small); line-height: 1.5; }
 .floating-wa__bubble-cta { min-height: 44px; }
 
-/* The header and the contact bar carry WhatsApp on smaller screens. Here the
+/* The header and the side buttons carry WhatsApp on smaller screens. Here the
    side margin is wide enough for the button to sit clear of the content. */
 @media (max-width: 1599px) {
   .floating-wa { display: none; }
