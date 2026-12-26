@@ -30,6 +30,8 @@ class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      // index.html is already reloading the page to fetch a missing file
+      if (window.__pageReloading) return <PageSkeleton />;
       return (
         <div className="status-page">
           <div className="container">

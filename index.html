@@ -3,6 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- If a page file is missing (for example just after an update), load the page again instead of leaving it blank -->
+    <script>
+      (function () {
+        var KEY = 'page-reloads', MAX = 3, WINDOW_MS = 60000;
+        function recover() {
+          if (window.__pageReloading || navigator.onLine === false) return;
+          var now = Date.now(), saved;
+          try {
+            saved = JSON.parse(sessionStorage.getItem(KEY)) || {};
+            if (!saved.since || now - saved.since > WINDOW_MS) saved = { since: now, count: 0 };
+            if (saved.count >= MAX) return showMessage();
+            saved.count += 1;
+            sessionStorage.setItem(KEY, JSON.stringify(saved));
+          } catch {
+            return showMessage();
+          }
+          window.__pageReloading = true;
+          setTimeout(function () { location.reload(); }, (saved.count - 1) * 1500);
+        }
+        function showMessage() {
+          var root = document.getElementById('root');
+          if (!root) return document.addEventListener('DOMContentLoaded', showMessage, { once: true });
+          if (root.childElementCount) return;
+          root.innerHTML = '<p style="padding:30vh 24px 0;text-align:center;font:500 18px/1.6 system-ui,sans-serif">The page did not load. <a href="" style="color:inherit">Try again</a></p>';
+        }
+        window.addEventListener('error', function (event) {
+          var el = event.target;
+          if (!el || el === window) return;
+          var isScript = el.tagName === 'SCRIPT', isStyle = el.tagName === 'LINK' && el.rel === 'stylesheet';
+          if ((isScript || isStyle) && (el.src || el.href || '').indexOf(location.origin + '/assets/') === 0) recover();
+        }, true);
+        window.addEventListener('vite:preloadError', recover);
+      })();
+    </script>
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="format-detection" content="telephone=no" />
     
