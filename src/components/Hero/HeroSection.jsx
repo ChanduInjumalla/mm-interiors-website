@@ -3,8 +3,8 @@ import HeroConsultationCard from './HeroConsultationCard';
 import './HeroSection.css';
 
 /**
- * HeroSection — Reusable hero component
- * Each page should pass its own image, H1, description, and CTA.
+ * HeroSection: full-width photograph with headline and actions, and the
+ * consultation form alongside on larger screens.
  */
 export default function HeroSection({ 
   h1, 
@@ -15,7 +15,6 @@ export default function HeroSection({
   secondaryCtaLink,
   imageSrc,
   imageAlt,
-  overline,
   className = '',
   showConsultationCard = false,
 }) {
@@ -27,7 +26,7 @@ export default function HeroSection({
             src={imageSrc} 
             alt={imageAlt || h1} 
             className="hero__image"
-            loading="eager"
+            fetchPriority="high"
           />
         ) : (
           <div className="hero__placeholder">
@@ -38,19 +37,18 @@ export default function HeroSection({
       </div>
       
       <div className="container hero__content">
-        {overline && <span className="overline">{overline}</span>}
         <h1 className="hero__title">{h1}</h1>
         {description && <p className="hero__description">{description}</p>}
         <div className="hero__actions">
           {ctaText && (
-            <Link to={ctaLink} className="btn btn--primary btn--lg">
+            <Link to={ctaLink} className="btn btn--white btn--lg">
               {ctaText}
             </Link>
           )}
           {secondaryCtaText && secondaryCtaLink && (
             <Link 
               to={secondaryCtaLink} 
-              className="btn btn--white btn--lg"
+              className="btn btn--ghost btn--lg"
             >
               {secondaryCtaText}
             </Link>
