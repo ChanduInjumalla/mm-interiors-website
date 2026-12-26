@@ -1,0 +1,26 @@
+/* WhatsApp logo at the side of the screen; the arrow opens the other options */
+.contact-float { position: fixed; right: calc(0.75rem + env(safe-area-inset-right)); bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 900; display: grid; justify-items: end; pointer-events: none; }
+.contact-float > * { pointer-events: auto; }
+
+.contact-float__item { position: relative; display: block; width: 54px; height: 54px; border-radius: 50%; }
+.contact-float__item svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(16, 40, 54, 0.32)); transition: transform var(--transition-fast); }
+.contact-float__item:hover svg { transform: scale(1.06); }
+
+.contact-float__toggle { display: grid; place-items: center; width: 54px; height: 44px; color: var(--color-text); }
+.contact-float__toggle svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(16, 40, 54, 0.3); transition: transform var(--transition-base); }
+.contact-float.is-open .contact-float__toggle svg { transform: rotate(180deg); }
+
+.contact-float__more { display: grid; gap: 0.75rem; visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base); }
+.contact-float:not(.is-open) .contact-float__more { pointer-events: none; }
+.contact-float.is-open .contact-float__more { visibility: visible; opacity: 1; transform: none; }
+
+/* Names appear only while the options are open */
+.contact-float__label { position: absolute; top: 50%; right: calc(100% + 0.5rem); padding: 0.3125rem 0.75rem; border-radius: 9px; background: #fff; box-shadow: 0 3px 10px rgba(16, 40, 54, 0.24); color: var(--color-text); font-size: 0.875rem; font-weight: var(--fw-semibold); line-height: 1.4; white-space: nowrap; opacity: 0; visibility: hidden; transform: translateY(-50%); transition: opacity var(--transition-base), visibility var(--transition-base); }
+.contact-float.is-open .contact-float__label { opacity: 1; visibility: visible; }
+
+/* Laptops: small enough to sit in the side margin, clear of the form */
+@media (min-width: 1101px) {
+  .contact-float { right: 0.5rem; }
+  .contact-float__item { width: 46px; height: 46px; }
+  .contact-float__toggle { width: 46px; }
+}

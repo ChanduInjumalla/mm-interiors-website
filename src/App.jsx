@@ -3,8 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
-import MobileBottomBar from './components/MobileBottomBar/MobileBottomBar';
-import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
+import ContactFloat from './components/ContactFloat/ContactFloat';
 import ScrollToTopButton from './components/ScrollToTop/ScrollToTopButton';
 import StructuredData from './components/StructuredData/StructuredData';
 import PageSkeleton from './components/Skeleton/Skeleton';
@@ -84,7 +83,7 @@ function PageLoader() {
 }
 
 /**
- * AppLayout — Global shell with Header, Footer, MobileBottomBar
+ * AppLayout — Global shell with Header, Footer, ContactFloat
  */
 function AppLayout() {
   return (
@@ -105,8 +104,7 @@ function AppLayout() {
         </ErrorBoundary>
       </main>
       <Footer />
-      <MobileBottomBar />
-      <FloatingWhatsApp />
+      <ContactFloat />
       <ScrollToTopButton />
     </>
   );
