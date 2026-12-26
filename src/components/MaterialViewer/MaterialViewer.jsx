@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { CheckIcon } from '../Icons/Icons';
 import './MaterialViewer.css';
 
 const MATERIAL_CATEGORIES = [
   {
     id: 'core-boards',
-    name: '1. Core Plywood & Boards',
+    name: 'Core Plywood & Boards',
     items: [
       {
         id: 'bwr-marine',
@@ -43,7 +44,7 @@ const MATERIAL_CATEGORIES = [
   },
   {
     id: 'surface-finishes',
-    name: '2. Surface Finishes & Laminates',
+    name: 'Surface Finishes & Laminates',
     items: [
       {
         id: 'acrylic',
@@ -82,7 +83,7 @@ const MATERIAL_CATEGORIES = [
   },
   {
     id: 'hardware',
-    name: '3. Hardware & Motion Systems',
+    name: 'Hardware & Motion Systems',
     items: [
       {
         id: 'soft-close',
@@ -126,21 +127,13 @@ export default function MaterialViewer() {
 
   return (
     <div className="mat-viewer">
-      <div className="mat-viewer__header">
-        <span className="overline">Interactive Material Showcase</span>
-        <h3 className="mat-viewer__title">Explore What Goes Inside Your Home</h3>
-        <p className="mat-viewer__subtitle">
-          Click any material below to inspect its specifications, durability grading, and recommended application.
-        </p>
-      </div>
-
       {/* Category Tabs */}
-      <div className="mat-viewer__tabs">
+      <div className="filters" role="group" aria-label="Material category">
         {MATERIAL_CATEGORIES.map(cat => (
           <button
             key={cat.id}
             type="button"
-            className={`mat-viewer__tab ${activeCategory === cat.id ? 'is-active' : ''}`}
+            className={`filters__btn ${activeCategory === cat.id ? 'is-active' : ''}`}
             onClick={() => handleCategoryChange(cat.id)}
           >
             {cat.name}
@@ -172,10 +165,10 @@ export default function MaterialViewer() {
           <div className="mat-viewer__detail-header">
             <div>
               <span className="mat-viewer__detail-badge">{activeMaterial.badge}</span>
-              <h4 className="mat-viewer__detail-title">{activeMaterial.name}</h4>
+              <h3 className="mat-viewer__detail-title">{activeMaterial.name}</h3>
             </div>
             <div className="mat-viewer__detail-rating">
-              <span className="mat-viewer__rating-val">★ {activeMaterial.rating}</span>
+              <span className="mat-viewer__rating-val">Rated {activeMaterial.rating}</span>
               <span className="mat-viewer__price-tag">Cost: {activeMaterial.priceTier}</span>
             </div>
           </div>
@@ -183,22 +176,22 @@ export default function MaterialViewer() {
           <p className="mat-viewer__detail-desc">{activeMaterial.desc}</p>
 
           <div className="mat-viewer__specs-box">
-            <h5>Technical Highlights:</h5>
+            <h4>Technical Highlights</h4>
             <ul>
               {activeMaterial.specs.map((s, i) => (
-                <li key={i}>✓ {s}</li>
+                <li key={i}><CheckIcon size={16} /> {s}</li>
               ))}
             </ul>
           </div>
 
           <div className="mat-viewer__detail-footer">
             <div>
-              <span className="mat-viewer__footer-label">Recommended Zone:</span>
+              <span className="mat-viewer__footer-label">Recommended Zone</span>
               <strong className="mat-viewer__footer-val">{activeMaterial.idealFor}</strong>
             </div>
             <div>
-              <span className="mat-viewer__footer-label">Assurance:</span>
-              <strong className="mat-viewer__footer-val" style={{ color: '#B8976A' }}>🛡️ {activeMaterial.warranty}</strong>
+              <span className="mat-viewer__footer-label">Assurance</span>
+              <strong className="mat-viewer__footer-val">{activeMaterial.warranty}</strong>
             </div>
           </div>
         </div>
