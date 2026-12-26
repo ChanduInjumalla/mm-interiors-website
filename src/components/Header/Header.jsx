@@ -144,8 +144,11 @@ export default function Header() {
       <div className="header__inner">
         {/* Brand Logo */}
         <Link to="/" className="header__logo" aria-label="MM Interiors Home">
-          <span className="header__logo-name"><b>MM</b> Interiors</span>
-          <span className="header__logo-tagline">Design · Build · Deliver</span>
+          <img src="/images/mm-logo.png" alt="" width="298" height="240" className="header__logo-mark" />
+          <span>
+            <span className="header__logo-name"><b>MM</b> Interiors</span>
+            <span className="header__logo-tagline">Design · Build · Deliver</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

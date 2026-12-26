@@ -17,8 +17,9 @@
   padding-inline: var(--container-padding);
 }
 
-/* Wordmark */
-.header__logo { flex-shrink: 0; color: var(--color-text); line-height: 1; }
+/* Logo and name */
+.header__logo { display: flex; align-items: center; gap: 0.625rem; flex-shrink: 0; color: var(--color-text); line-height: 1; }
+.header__logo-mark { width: auto; height: 3.25rem; }
 .header__logo-name { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
 .header__logo-name b { color: var(--color-accent); font-weight: 700; }
 .header__logo-tagline { display: block; margin-top: 0.3125rem; color: var(--color-text-muted); font-size: 0.75rem; }
@@ -83,6 +84,7 @@
 
   .header__inner { gap: 0.25rem; }
   .header__logo { margin-right: auto; }
+  .header__logo-mark { height: 2.75rem; }
   .header__logo-name { font-size: 1.25rem; }
   .header__logo-tagline { margin-top: 0.25rem; font-size: 0.6875rem; }
 
