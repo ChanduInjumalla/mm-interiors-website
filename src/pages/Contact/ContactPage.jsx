@@ -20,7 +20,7 @@ export default function ContactPage() {
 
       <section className="section page-intro">
         <div className="container contact-layout">
-          <div>
+          <div className="contact-layout__info">
             <h1 className="page-intro__name">Contact MM Interiors in Hyderabad</h1>
             <h2 className="page-intro__title">We Would Love to Hear From You</h2>
             <p className="contact-layout__lead">

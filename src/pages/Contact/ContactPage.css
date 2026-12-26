@@ -1,28 +1,29 @@
-.contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 2.5rem clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
-.contact-layout__lead { max-width: 34rem; margin-top: 1.25rem; color: var(--color-text-light); font-size: var(--fs-body-lg); }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--gutter); }
+.contact-layout__info { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.4vw, 3.5rem); border-radius: var(--radius-tile); background: var(--color-bg-dark); color: #CFE0E7; }
+.contact-layout__info .page-intro__name { color: var(--color-sun); }
+.contact-layout__info .page-intro__title { color: #fff; }
+.contact-layout__lead { max-width: 34rem; margin-top: 1rem; font-size: var(--fs-body-lg); }
 
-.contact-list { margin-top: 2.25rem; border-bottom: 1px solid var(--color-border-light); }
-.contact-list > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.9375rem 0; border-top: 1px solid var(--color-border-light); }
-.contact-list dt { color: var(--color-text-muted); font-size: var(--fs-small); }
-.contact-list dd { overflow-wrap: anywhere; }
-.contact-list a { font-weight: var(--fw-medium); }
+.contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.75rem; }
+.contact-list > div { padding: 0.875rem 1rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.09); }
+.contact-list > div:last-child { grid-column: 1 / -1; }
+.contact-list dt { font-size: var(--fs-xs); }
+.contact-list dd { color: #fff; font-weight: var(--fw-medium); overflow-wrap: anywhere; line-height: 1.45; }
+.contact-list a { color: #fff; font-weight: var(--fw-semibold); }
 .contact-list a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .contact-list__sub { display: block; margin-top: 0.25rem; }
+.contact-list .contact-list__sub { color: var(--color-sun); }
+.contact-layout__info :focus-visible { outline-color: var(--color-sun); }
 
-/* Form on a tinted panel; also used on the quote page */
-.form-panel { padding: clamp(1.375rem, 1rem + 2vw, 2.5rem); background: var(--color-bg-alt); border-radius: var(--radius); }
-.form-panel__title { margin-bottom: 1.5rem; font-size: 1.5rem; }
+/* Also used on the quote page */
+.form-panel { padding: clamp(1.25rem, 1rem + 2vw, 2.75rem); background: var(--color-bg-alt); border-radius: var(--radius-tile); }
+.form-panel__title { margin-bottom: 1.25rem; font-size: 1.625rem; }
 
-.contact-map { width: 100%; height: clamp(300px, 38vw, 460px); border: 0; border-radius: var(--radius); }
+.contact-map { width: 100%; height: clamp(300px, 38vw, 460px); border: 0; border-radius: var(--radius-tile); }
 
 @media (max-width: 900px) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .contact-list > div { grid-template-columns: 7.25rem minmax(0, 1fr); gap: 0.75rem; }
+  .contact-list { grid-template-columns: minmax(0, 1fr); }
 }
