@@ -1,5 +1,7 @@
 import SEOHead from '../../components/SEO/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import PageIntro from '../../components/PageIntro/PageIntro';
+import SectionHead from '../../components/SectionHead/SectionHead';
 import CTASection from '../../components/CTA/CTASection';
 import FAQSection from '../../components/FAQ/FAQSection';
 import RelatedPages from '../../components/RelatedPages/RelatedPages';
@@ -29,61 +31,43 @@ export default function WallPanellingPage() {
       </div>
 
       {/* Intro */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4xl)', alignItems: 'start' }}>
-            <div>
-              <span className="overline">Wall Panelling</span>
-              <h2>Feature Walls That Anchor Your Room</h2>
-              <div className="divider"></div>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>Wall panelling adds depth and character to living rooms, bedrooms and dining areas. Fluted panels, wooden textures and stone-look finishes create focal points without overwhelming the space.</p>
-              <p style={{ color: 'var(--color-text-light)', fontSize: 'var(--fs-body-lg)' }}>We help you select the right panel material, pattern and placement for your room.</p>
-            </div>
-            <div>
-              <img 
-                src="/images/wardrobe/wardrobe-12.jpg" 
-                alt="Wall panelling design by MM Interiors Hyderabad" 
-                loading="lazy"
-                style={{ aspectRatio: '4/5', borderRadius: 'var(--radius-lg)', objectFit: 'cover', width: '100%' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro
+        title="Feature Walls That Anchor Your Room"
+        image="/images/wardrobe/wardrobe-12.jpg"
+        imageAlt="Wall panelling design by MM Interiors Hyderabad"
+      >
+        <p>Wall panelling adds depth and character to living rooms, bedrooms and dining areas. Fluted panels, wooden textures and stone-look finishes create focal points without overwhelming the space.</p>
+        <p>We help you select the right panel material, pattern and placement for your room.</p>
+      </PageIntro>
 
       {/* What We Offer */}
       <section className="section section--alt">
         <div className="container">
-          <div className="section-header section-header--center">
-            <span className="overline">What We Offer</span>
-            <h2>Panel Options</h2>
-            <div className="divider divider--center"></div>
-          </div>
-          <div className="grid grid--3">
-            
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Fluted Panels</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Vertical grooved panels in MDF, WPC or PVC for modern feature walls.</p>
+          <SectionHead title="Panel Options" />
+          <div className="features">
+            <div className="feature">
+              <h3>Fluted Panels</h3>
+              <p>Vertical grooved panels in MDF, WPC or PVC for modern feature walls.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Wood-Look Panels</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Laminate or veneer panels that replicate wood grain without solid wood cost.</p>
+            <div className="feature">
+              <h3>Wood-Look Panels</h3>
+              <p>Laminate or veneer panels that replicate wood grain without solid wood cost.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Stone-Look Panels</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Textured panels that simulate stone or concrete finishes.</p>
+            <div className="feature">
+              <h3>Stone-Look Panels</h3>
+              <p>Textured panels that simulate stone or concrete finishes.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>PVC/WPC Panels</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Moisture-resistant panels suitable for bathrooms and kitchen areas.</p>
+            <div className="feature">
+              <h3>PVC/WPC Panels</h3>
+              <p>Moisture-resistant panels suitable for bathrooms and kitchen areas.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Backlit Panels</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Panels with integrated LED backlighting for dramatic effect.</p>
+            <div className="feature">
+              <h3>Backlit Panels</h3>
+              <p>Panels with integrated LED backlighting for dramatic effect.</p>
             </div>
-            <div style={{ padding: 'var(--space-xl)', background: 'var(--color-bg-card)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border-light)' }}>
-              <h4 style={{ marginBottom: 'var(--space-sm)', color: 'var(--color-accent)' }}>Installation</h4>
-              <p style={{ fontSize: 'var(--fs-small)', color: 'var(--color-text-light)', marginBottom: 0 }}>Professional installation with proper framing and finishing.</p>
+            <div className="feature">
+              <h3>Installation</h3>
+              <p>Professional installation with proper framing and finishing.</p>
             </div>
           </div>
         </div>
@@ -99,7 +83,6 @@ export default function WallPanellingPage() {
         title="Ready for Your Wall Panelling Project?"
         description="Discuss your wall panelling requirements with our team."
         ctaText="Plan My Feature Wall"
-        variant="dark"
       />
     </>
   );
